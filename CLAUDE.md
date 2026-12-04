@@ -17,7 +17,7 @@ Este arquivo e committed. Qualquer Claude em qualquer maquina le isto na primeir
 ```
 <REPO_DIR>/        <- git SOLOMON- master (este repo)
 ├── ecosystem.config.js    <- PM2 ops config versionado
-├── plans/                 <- documentos de planejamento
+├── docs/plans/            <- documentos de planejamento (antes em plans/)
 ├── app/                   <- Next.js 16 (webhook Vercel + dashboard corretor)
 │   ├── src/
 │   ├── supabase/
