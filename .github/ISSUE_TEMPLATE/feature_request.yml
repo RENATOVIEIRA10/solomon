@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest a change that helps a broker or a contributor
+title: "[feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Solomon is a copilot for Brazilian life-insurance brokers. Describe the job to be done, not only the screen you want.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Who is stuck, and what they do today instead?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should change in the product or the repo? Mention the route or module if you know it.
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: What this is not
+      description: Boundaries that would keep the change small. For example, "do not change the embedding model".
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Chat / retrieval
+        - Premium lookup
+        - Comparison
+        - Pre-claim
+        - WhatsApp
+        - Dashboard or billing
+        - Ingestion or database
+        - Eval or tests
+        - Docs or contributor experience
+        - Other
+    validations:
+      required: true

@@ -1,0 +1,54 @@
+name: Bug report
+description: Solomon did something the code or the docs do not describe
+title: "[bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Do not paste API keys, customer data, policy PDFs, or server addresses.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Steps, the route or command, and a short example question if it is a retrieval bug. Use a synthetic example, not a real client.
+      placeholder: |
+        1. Sign in locally
+        2. Open /chat
+        3. Ask "..."
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Chat / retrieval
+        - Premium lookup
+        - Comparison
+        - Pre-claim
+        - WhatsApp
+        - Dashboard or billing
+        - Ingestion or database
+        - Eval
+        - Docs
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: Output of `git rev-parse --short HEAD`, or the deploy you used.
+      placeholder: abc1234
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else
+      description: Browser, Node version, or a redacted log line.
