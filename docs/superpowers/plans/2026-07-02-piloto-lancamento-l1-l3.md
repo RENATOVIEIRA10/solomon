@@ -16,7 +16,7 @@
 - `npm run build` + `npm run lint` verdes antes de CADA commit (só o warning pré-existente `sw.js`). Testes novos seguem a convenção `scripts/ui/*.test.ts` + script npm `ui:<nome>:test`.
 - **Core RAG congelado**: NADA em `services/rag/` muda, exceto os pontos de COPY explicitamente listados na T10 (strings de welcome/recusa/aviso — zero mudança de retrieval/prompt de sistema/modelos).
 - Identidade NUNCA vem do request: rotas novas usam `requireAdmin()` / `requireBrokerContext()` de `@/lib/auth`. Webhooks validam token de header.
-- Migrations: arquivo em `app/supabase/migrations/<timestamp>_<nome>.sql`, aplicadas via MCP `apply_migration` no projeto `ohmoyfbtfuznhlpjcbbk` E commitadas.
+- Migrations: arquivo em `app/supabase/migrations/<timestamp>_<nome>.sql`, aplicadas via MCP `apply_migration` no projeto `<SUPABASE_PROJECT_REF>` E commitadas.
 - UI nova usa os primitivos existentes (`Input/Select/Label/Badge/Button/Card/EmptyState/Skeleton*`, `toast` sonner, hooks SWR padrão `use-data.ts`) e tokens semânticos — zero cor hardcoded.
 - Textos de UI/WhatsApp em português; código em inglês.
 - Passos marcados **[AÇÃO CEO]** são config manual do CEO (Supabase dashboard, conta Asaas, Vercel envs) — o executor prepara, documenta e PARA nesses passos, reportando o que o CEO precisa fazer.
@@ -234,7 +234,7 @@ alter table public.brokers_welcome enable row level security;
 -- acesso apenas via service role (rotas admin); nenhuma policy = nega anon/authenticated
 ```
 
-Aplicar via MCP `apply_migration` (projeto `ohmoyfbtfuznhlpjcbbk`) E commitar o arquivo.
+Aplicar via MCP `apply_migration` (projeto `<SUPABASE_PROJECT_REF>`) E commitar o arquivo.
 
 - [ ] **Step 4: Verificar** — `npm run build && npm run lint` verdes. Teste manual da rota fica no checkpoint T5 (exige envs reais).
 - [ ] **Step 5: Commit** — `git add app/src/app/api/admin/brokers/route.ts app/src/services/pilot/welcome.ts app/supabase/migrations/*brokers_welcome.sql && git commit -m "feat(pilot): API admin de corretores — invite + broker + welcome WhatsApp"`
@@ -490,7 +490,7 @@ Atenção ao proxy: `/definir-senha` está no grupo (auth)? O `proxy.ts` protege
 
 ### Task 5: CHECKPOINT L1 — config CEO + teste real da porta
 
-- [ ] **Step 1 [AÇÃO CEO]:** (a) Supabase dashboard (`ohmoyfbtfuznhlpjcbbk`) → Auth → Sign In / Up → **desabilitar signups públicos**; (b) Auth → URL Configuration → Site URL = `https://app-atalaia.vercel.app` e adicionar `https://app-atalaia.vercel.app/auth/callback` nas Redirect URLs; (c) Vercel → env `PILOT_BROKER_ALLOWLIST` com os emails do piloto (CEO + Julio por ora) e `NEXT_PUBLIC_SITE_URL`; (d) informar o número do WhatsApp para o botão do /signup.
+- [ ] **Step 1 [AÇÃO CEO]:** (a) Supabase dashboard (`<SUPABASE_PROJECT_REF>`) → Auth → Sign In / Up → **desabilitar signups públicos**; (b) Auth → URL Configuration → Site URL = `https://app-atalaia.vercel.app` e adicionar `https://app-atalaia.vercel.app/auth/callback` nas Redirect URLs; (c) Vercel → env `PILOT_BROKER_ALLOWLIST` com os emails do piloto (CEO + Especialista por ora) e `NEXT_PUBLIC_SITE_URL`; (d) informar o número do WhatsApp para o botão do /signup.
 - [ ] **Step 2:** Push (`git fetch && git rebase origin/master && python scripts/push-via-api.py` na raiz) e aguardar deploy.
 - [ ] **Step 3 (gate):** CEO cria corretor fake com email próprio no painel → recebe email → define senha no celular → cai no /app logado → welcome chega no WhatsApp. Se o email cair em spam: registrar e decidir SMTP custom (Resend) como task extra antes da L3. Só seguir para L2 com o fluxo verde.
 
@@ -749,7 +749,7 @@ export async function POST(request: NextRequest) {
 - Create: `app/supabase/migrations/<ts>_security_hardening.sql`
 - Modify: `AGENTS.md` (raiz — corrigir nota do rag_exclude)
 
-- [ ] **Step 1: Levantar estado real** — via MCP Supabase (`get_advisors` security no projeto `ohmoyfbtfuznhlpjcbbk`): listar itens; confirmar `sales_leads` sem RLS e as functions sem `search_path`.
+- [ ] **Step 1: Levantar estado real** — via MCP Supabase (`get_advisors` security no projeto `<SUPABASE_PROJECT_REF>`): listar itens; confirmar `sales_leads` sem RLS e as functions sem `search_path`.
 - [ ] **Step 2: Migration** (ajustar à lista real do advisor; base):
 
 ```sql
@@ -794,15 +794,15 @@ alter function public.increment_broker_queries set search_path = public;
 **Files:**
 - Create: `docs/launch-gate.md` (checklist vivo, commitado)
 
-- [ ] **Step 1: Documento do gate** — criar `docs/launch-gate.md` com as 3 seções e caixas de status: (1) **Eval**: instruções exatas de rodar na VPS (`ssh root@104.131.187.118`, `cd /root/solomon/repo/app/eval/ragas && source .venv/bin/activate`, envs, `python run_eval.py`) + regra dura "nenhuma métrica `rate_*` abaixo do baseline (F=1.00, CP=1.00, CR≥0.90)" + campo para colar o run_id do launch baseline; (2) **Smoke mobile roteirizado** (10 passos: convite→senha→login, chat, cotação MAG, cotação Prudential, comparador, pré-sinistro, histórico, PWA instalada, tema claro, tema escuro); (3) **Observabilidade**: Langfuse com traces das últimas 24h + Supabase logs sem 500 no fluxo principal em 48h (como checar cada um).
+- [ ] **Step 1: Documento do gate** — criar `docs/launch-gate.md` com as 3 seções e caixas de status: (1) **Eval**: instruções exatas de rodar na VPS (`ssh root@<VPS_HOST>`, `cd <REPO_DIR>/app/eval/ragas && source .venv/bin/activate`, envs, `python run_eval.py`) + regra dura "nenhuma métrica `rate_*` abaixo do baseline (F=1.00, CP=1.00, CR≥0.90)" + campo para colar o run_id do launch baseline; (2) **Smoke mobile roteirizado** (10 passos: convite→senha→login, chat, cotação MAG, cotação Prudential, comparador, pré-sinistro, histórico, PWA instalada, tema claro, tema escuro); (3) **Observabilidade**: Langfuse com traces das últimas 24h + Supabase logs sem 500 no fluxo principal em 48h (como checar cada um).
 - [ ] **Step 2: Rodar o eval** — na VPS (ou disparar pelo eval-trigger do admin); registrar run no hub; colar resultado no launch-gate.md. Se `rate_*` regrediu: PARAR e reportar (bloqueador de lançamento).
 - [ ] **Step 3: Commit** — `git commit -m "docs(pilot): launch-gate operacional com baseline registrado"` + push (checkpoint T12 cobre o push final se preferir agrupar).
 
-### Task 12: CHECKPOINT L3 — semana do Julio e go/no-go
+### Task 12: CHECKPOINT L3 — semana do Especialista e go/no-go
 
-- [ ] **Step 1 [AÇÃO CEO]:** re-provisionar o Julio pelo fluxo novo (painel → convite real no email dele; assinatura Asaas REAL — trocar `ASAAS_API_KEY/BASE_URL` para produção antes) e adicionar o email dele em `PILOT_BROKER_ALLOWLIST`.
+- [ ] **Step 1 [AÇÃO CEO]:** re-provisionar o Especialista pelo fluxo novo (painel → convite real no email dele; assinatura Asaas REAL — trocar `ASAAS_API_KEY/BASE_URL` para produção antes) e adicionar o email dele em `PILOT_BROKER_ALLOWLIST`.
 - [ ] **Step 2:** Push final de tudo + smoke do roteiro do launch-gate.md no celular do CEO.
-- [ ] **Step 3 (7 dias):** monitoramento diário leve: Langfuse (erros/latência), painel admin (billing), `sync_context` escalates. Critérios go/no-go no launch-gate.md: zero erro crítico, gate de eval verde, cobrança do Julio processada, OK explícito do Julio sobre a promessa.
+- [ ] **Step 3 (7 dias):** monitoramento diário leve: Langfuse (erros/latência), painel admin (billing), `sync_context` escalates. Critérios go/no-go no launch-gate.md: zero erro crítico, gate de eval verde, cobrança do Especialista processada, OK explícito do Especialista sobre a promessa.
 - [ ] **Step 4:** Go → convites dos 3–10; session_summary no hub; atualizar STATUS.md ("Piloto lançado em <data>").
 
 ---

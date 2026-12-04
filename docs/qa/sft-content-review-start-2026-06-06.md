@@ -2,7 +2,7 @@
 
 ## Policy
 
-- This pass does not impersonate domain approval by Julio.
+- This pass does not impersonate domain approval by Especialista.
 - Evidence review can correct arithmetic, units, scope, and epistemic wording.
 - `approved_for_sft: true` remains a human sign-off action.
 - Product interpretation and contractual conclusions require specialist review.

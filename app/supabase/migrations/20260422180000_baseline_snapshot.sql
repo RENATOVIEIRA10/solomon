@@ -1,7 +1,7 @@
 -- =============================================================================
 -- SOLOMON baseline snapshot
 -- Generated: 2026-04-22 (timestamp UTC: 20260422180000)
--- Source: pg_catalog introspection of Supabase project ohmoyfbtfuznhlpjcbbk
+-- Source: pg_catalog introspection of Supabase project <SUPABASE_PROJECT_REF>
 --
 -- PROPOSITO
 -- Esta e a UNICA fonte de verdade do schema SOLOMON no repo. Substitui as

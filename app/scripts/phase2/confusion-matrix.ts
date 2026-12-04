@@ -3,7 +3,7 @@
  *
  * RISCO = abstencao ("nao da pra cravar"). O erro grave e o veredicto
  * CONCLUSIVO errado — especialmente afirmar COBERTO quando o gabarito do
- * corretor (Julio) diz NAO_COBERTO/RISCO: o corretor promete capital ao
+ * corretor (Especialista) diz NAO_COBERTO/RISCO: o corretor promete capital ao
  * cliente e a seguradora nega. Abster custa pouco; overclaiming custa caro.
  */
 

@@ -177,7 +177,7 @@ def collect_responses(
                 "ground_truth": q["ground_truth"],
                 "expected_model": q.get("expected_model"),
                 "expected_insurers": q.get("expected_insurers", []),
-                "needs_julio_review": q.get("needs_julio_review", False),
+                "needs_expert_review": q.get("needs_expert_review", False),
                 "response": result,
             }
             records.append(record)
@@ -205,7 +205,7 @@ def build_ragas_dataset(records: list[dict[str, Any]], json_mode_isolated: bool 
     for r in records:
         if not r["response"]["ok"]:
             continue
-        # Perguntas flaggeadas out_of_scope=true pelo Julio review nao entram
+        # Perguntas flaggeadas out_of_scope=true pelo Especialista review nao entram
         # no eval — SOLOMON e especialista em seguro de vida, avaliar contra
         # perguntas fora desse escopo (ex: seguro viagem) distorce metricas.
         if r.get("out_of_scope") is True:

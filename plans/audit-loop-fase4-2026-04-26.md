@@ -43,7 +43,7 @@ Memoria-indice:
 | Stack | VPS cron + bash `solomon-audit-cycle.sh` + qwen-client.sh + psql |
 | Metrica primaria | Tier1 medio >= 4.0/5 sustentado 4 semanas |
 | Rollout pos dry-run | Big bang nas 13 seguradoras (mesmo domingo) |
-| Stakeholder Julio | Apenas informar via WhatsApp (nao bloquear em aprovacao) |
+| Stakeholder Especialista | Apenas informar via WhatsApp (nao bloquear em aprovacao) |
 | Observabilidade | Langfuse Camada 1 AURIOS-GEST (FR-012) |
 | Confiabilidade falha | Retry 3x backoff exponencial (5/15/45min), depois escalate critical |
 
@@ -56,7 +56,7 @@ Premissa fundamental (CEO 2026-04-24): **nao criar mais sistemas paralelos**. Au
 | `sim-tier1.sh` cron VPS (ja roda 03:30) | Audit Loop le tier1 baseline antes/depois de cada apply pra calcular delta |
 | `qrag-clean.sh` cron VPS (ja roda 05:00) | Audit Loop substitui em parte: 4 ops do PRD cobrem o que qrag-clean faz hoje + adiciona apply automatico + snapshot/rollback |
 | `solomon_progress.sh` Hermes briefing 08h | Audit Loop publica no mesmo `sync_context` que ja e lido por solomon_progress.sh — briefing ganha resumo audit cycle automaticamente |
-| `escalate.sh <severity>` em /root/cockpit/tools/ | Audit Loop chama direto pra notif (nao reinventa canal) |
+| `escalate.sh <severity>` em <TOOLS_DIR>/ | Audit Loop chama direto pra notif (nao reinventa canal) |
 | Tabela `eval_runs` no agentes-hub (Fase 1 commit `257dbce`) | Audit Loop ROLLBACK CHECK le `eval_runs` pra calcular F1 antes/depois automaticamente — sem novo cron Ragas |
 | Tabela `rag_cleaner_suggestions` (existente) | Audit Loop persiste cada achado nesta tabela, status pending→applied |
 
@@ -73,7 +73,7 @@ Sinal verde para iniciar /gsd-plan-phase do Audit Loop:
 - Fases 2 e 3 entregues + P0-1 fechado (comparison CP > 0.40)
 - 3 evals consecutivos delta <2pp pos-Fase 3
 - Migration RPC rag_exclude aplicada
-- Julio revisou Q48-Q50
+- Especialista revisou Q48-Q50
 
 Estimativa CEO: ~3-4 semanas pos-conclusao Fase 2 (assumindo Fase 3 entra logo apos Fase 2).
 
@@ -81,4 +81,4 @@ Estimativa CEO: ~3-4 semanas pos-conclusao Fase 2 (assumindo Fase 3 entra logo a
 
 - Se Fase 2 quebrar baseline (CR ou F caem) — atrasar Audit Loop, focar em estabilidade
 - Se Hermes briefing virar fonte unica de verdade adequada — reavaliar se cron weekly automatico vale a pena
-- Se Julio reportar caso real de erro grave em campo — atender o caso, nao o sistema
+- Se Especialista reportar caso real de erro grave em campo — atender o caso, nao o sistema

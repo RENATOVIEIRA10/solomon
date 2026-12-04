@@ -2,22 +2,22 @@
 
 **Data:** 2026-07-02
 **Status:** aprovado pelo CEO (brainstorm)
-**Prazo alvo:** ~2 semanas até o primeiro convite (semana do Julio inclusa)
+**Prazo alvo:** ~2 semanas até o primeiro convite (semana do Especialista inclusa)
 
 ## O lançamento
 
-**Piloto pago fechado**: Julio + 3–10 corretores convidados. WhatsApp é o canal principal; dashboard entra no dia 1 com login real. Promessa comercial segue o **veredicto oficial de lançamento** (PR #57): vender **cotação MAG + Prudential**; proibido prometer "compara tudo", pré-sinistro amplo ou "lê qualquer PDF". Checkout automático desde o dia 1 via **Asaas**.
+**Piloto pago fechado**: Especialista + 3–10 corretores convidados. WhatsApp é o canal principal; dashboard entra no dia 1 com login real. Promessa comercial segue o **veredicto oficial de lançamento** (PR #57): vender **cotação MAG + Prudential**; proibido prometer "compara tudo", pré-sinistro amplo ou "lê qualquer PDF". Checkout automático desde o dia 1 via **Asaas**.
 
 ## Decisões do brainstorm
 
 | Decisão | Escolha |
 |---|---|
-| Formato | Piloto pago fechado (Julio + 3–10 convidados) |
+| Formato | Piloto pago fechado (Especialista + 3–10 convidados) |
 | Dashboard no dia 1 | Sim, com auth real (stack Phase 5.2 já existe; falta a borda de convite) |
 | Trilhos amarelos do RAG (concept CR=0.33, edge) | **Core congelado**; guardrails de expectativa + melhoria pós-launch com conversas reais |
 | Onboarding | Admin provisiona (painel), zero signup aberto |
 | Cobrança | Checkout automático via **Asaas** (assinatura hospedada + webhook) |
-| Prazo | ~2 semanas, com gate humano (semana do Julio) antes dos convites |
+| Prazo | ~2 semanas, com gate humano (semana do Especialista) antes dos convites |
 
 ## Estado real verificado (2026-07-02)
 
@@ -57,7 +57,7 @@
 
 **Aceite L2:** pagamento de teste no sandbox ativa plano sozinho; `PAYMENT_OVERDUE` simulado → aviso + downgrade após carência; advisors sem itens críticos; curl de evalMode sem token → 401/403.
 
-## Fase L3 · Gate (confiança + prova + Julio) — ~3 dias + 7 de observação
+## Fase L3 · Gate (confiança + prova + Especialista) — ~3 dias + 7 de observação
 
 ### Guardrails de expectativa (copy, não RAG — core congelado)
 
@@ -70,12 +70,12 @@
 4. **Smoke mobile roteirizado**: convite→senha→login, chat, cotação MAG e Prudential, comparador, pré-sinistro, histórico, PWA instalada, dois temas.
 5. **Observabilidade**: Langfuse com traces reais em prod; Supabase sem 500 no fluxo principal em 48h.
 
-### Semana do Julio (gate humano)
+### Semana do Especialista (gate humano)
 
-6. Julio **re-provisionado pelo fluxo novo** (convite real + assinatura Asaas real) — teste de integração vivo de L1+L2.
-7. 7 dias de uso monitorado. **Go/no-go dos convites**: zero erro crítico no Langfuse; gate de eval verde; cobrança do Julio processada; feedback explícito dele sobre a promessa.
+6. Especialista **re-provisionado pelo fluxo novo** (convite real + assinatura Asaas real) — teste de integração vivo de L1+L2.
+7. 7 dias de uso monitorado. **Go/no-go dos convites**: zero erro crítico no Langfuse; gate de eval verde; cobrança do Especialista processada; feedback explícito dele sobre a promessa.
 
-**Aceite L3:** checklist do gate 100% verde + OK do Julio → convites começam.
+**Aceite L3:** checklist do gate 100% verde + OK do Especialista → convites começam.
 
 ## Fora de escopo (explícito)
 
@@ -88,6 +88,6 @@
 ## Riscos
 
 - **Email de convite (deliverability)**: SMTP default do Supabase tem limite baixo/spam — validar com email real na L1; se cair em spam, configurar SMTP custom (Resend) como extensão da L1.
-- **Asaas sandbox×prod**: divergências de webhook são comuns — o gate do Julio usa produção real de propósito.
+- **Asaas sandbox×prod**: divergências de webhook são comuns — o gate do Especialista usa produção real de propósito.
 - **RLS em tabelas do produto**: rotas usam service key (RLS não bloqueia o app), então habilitar policies não quebra o app; ainda assim, migrations testadas com `next build` + smoke antes de push (regra do repo).
 - **Downgrade por inadimplência** mexe em `plan`, que controla limite diário no WhatsApp — testar que o corretor rebaixado continua funcional no free.

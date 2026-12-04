@@ -5,7 +5,7 @@ _Generated 2026-05-17. No promotion, no DELETE, no read-path change, no Ragas, n
 **Predecessor:** PR #41 (slice 3B.7.4 — Track C scoped harness) — strategic stop fired with concept CR -30.6pp driven almost entirely by Q26 (0/0 shadow score).
 **Decision phrase from CEO:** _"Antes de julgar o chunker de novo, limpar a régua de medição."_
 
-This audit is read-only investigation against the live Supabase produto (`ohmoyfbtfuznhlpjcbbk`). It answers two questions:
+This audit is read-only investigation against the live Supabase produto (`<SUPABASE_PROJECT_REF>`). It answers two questions:
 
 1. **Q26 — `VG Corporate min vidas`**: do the expected tokens exist anywhere in the Prudential corpus? If not in pages 1-50, where DO they live?
 2. **Q37 — `WL10G vs WL00G`**: are `wl10g` / `wl00g` rate-table codes (as suspected) and not conditions concepts? What body-text tokens would faithfully measure the Q37 retrieval question?
@@ -53,7 +53,7 @@ This explains Q26's legacy score (CP 10% / CR 66.7%): legacy gets 2 of 3 expecte
 
 ### 1.3 Where does the actual `min vidas` threshold live?
 
-The Julio-validated ground truth says: _"VG Express: de 2 a 500 vidas. VG Corporate: acima de 500 vidas."_
+The Especialista-validated ground truth says: _"VG Express: de 2 a 500 vidas. VG Corporate: acima de 500 vidas."_
 
 Live search across the relevant VG group PDFs (both corpora):
 

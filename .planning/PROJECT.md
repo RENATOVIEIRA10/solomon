@@ -2,7 +2,7 @@
 
 **Produto:** SOLOMON — IA Oráculo para Corretores de Seguros de Vida
 **Empresa:** AUR.IOs
-**Sócios:** Renato Vieira (AUR.IOs) + Julio (corretor Prudential, co-founder)
+**Sócios:** Renato Vieira (AUR.IOs) + Especialista (corretor Prudential, co-founder)
 **Repo:** github.com/RENATOVIEIRA10/SOLOMON-
 **Início:** 2026-04-11
 
@@ -28,7 +28,7 @@ Corretor de vida perde tempo e credibilidade toda vez que precisa navegar manuai
 
 ## Current Milestone: v1.0 — Frontend Launch
 
-**Goal:** Entregar dashboard web + PWA mobile-first com brand SOLOMON luxury (preto+ouro), pronto para demo ao Julio e primeiros corretores beta.
+**Goal:** Entregar dashboard web + PWA mobile-first com brand SOLOMON luxury (preto+ouro), pronto para demo ao Especialista e primeiros corretores beta.
 
 **Target features:**
 - Design system SOLOMON aplicado (preto, ouro, Cormorant Garamond, Inter)
@@ -51,7 +51,7 @@ Corretor de vida perde tempo e credibilidade toda vez que precisa navegar manuai
 | UI Kit | shadcn/ui (adicionar) + lucide-react + Framer Motion |
 | Tipografia | Cormorant Garamond (headlines) + Inter (corpo) + JetBrains Mono (cláusulas) |
 | PWA | next-pwa + manifest + auto-update |
-| Backend | Supabase (pgvector, RLS, auth) — project `ohmoyfbtfuznhlpjcbbk` |
+| Backend | Supabase (pgvector, RLS, auth) — project `<SUPABASE_PROJECT_REF>` |
 | LLM | Claude Sonnet 4 (OpenRouter) → Gemini Flash → GPT-4o-mini |
 | Embeddings | OpenAI text-embedding-3-small (1536d) |
 | Deploy | Vercel (team atalaia) — app-atalaia.vercel.app → solomon.aurios.com.br |

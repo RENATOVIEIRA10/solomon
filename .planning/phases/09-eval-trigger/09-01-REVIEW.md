@@ -46,7 +46,7 @@ A feature implementa uma fila de jobs de eval (web → tabela `eval_jobs` no hub
 - **(Foco 5) Validação no trigger:** `limit` int 1..50, `judge` whitelist, `multiJudge === true` (coerce estrito), JSON malformado → 400, anti-dupla-fila 409 contando `requested+running`. Correto.
 - **(Foco 6 parcial) Segredos:** poller lê service key de env (`MANAGED_SUPABASE_KEY`/`SUPABASE_SERVICE_ROLE_KEY`), nada hardcoded. `eval-trigger.tsx` não embute segredo.
 
-**Porém, a análise cross-file revelou duas falhas críticas de autorização na MESMA superfície admin que escapam do escopo literal dos 6 arquivos, mas violam diretamente o Foco 2 ("nenhum vazamento de dados de eval pra não-admin")**. Os dados de eval (perguntas Julio, respostas da IA, gabaritos, métricas) ficam expostos a qualquer usuário — autenticado ou não. Os endpoints novos estão blindados, mas a porta ao lado está aberta.
+**Porém, a análise cross-file revelou duas falhas críticas de autorização na MESMA superfície admin que escapam do escopo literal dos 6 arquivos, mas violam diretamente o Foco 2 ("nenhum vazamento de dados de eval pra não-admin")**. Os dados de eval (perguntas Especialista, respostas da IA, gabaritos, métricas) ficam expostos a qualquer usuário — autenticado ou não. Os endpoints novos estão blindados, mas a porta ao lado está aberta.
 
 ## Critical Issues
 
@@ -62,7 +62,7 @@ Qualquer pessoa na internet pode fazer:
 ```
 GET https://app-atalaia.vercel.app/api/admin/evals?runId=20260604_172258
 ```
-e receber as 49 perguntas validadas por Julio, as respostas geradas pelo SOLOMON, os gabaritos (ground truth) e todas as métricas Ragas — sem sessão, sem allowlist, sem ser admin. O `runId` é facilmente enumerável (é um timestamp `YYYYMMDD_HHMMSS`, e os primeiros já aparecem no dashboard).
+e receber as 49 perguntas validadas por Especialista, as respostas geradas pelo SOLOMON, os gabaritos (ground truth) e todas as métricas Ragas — sem sessão, sem allowlist, sem ser admin. O `runId` é facilmente enumerável (é um timestamp `YYYYMMDD_HHMMSS`, e os primeiros já aparecem no dashboard).
 
 Isso anula o Foco 2 do review ("nenhum vazamento de dados de eval pra não-admin"). É a mesma classe de IDOR que o `auth.ts` (header doc, linhas 4-8) afirma ter eliminado na Phase 5.2 — voltou por uma rota que ficou de fora do gate.
 

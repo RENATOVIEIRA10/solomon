@@ -10,7 +10,7 @@
 ## SFT progress
 
 - Approved examples increased from 6 to 16 using only examples with explicit
-  prior review by Julio.
+  prior review by Especialista.
 - The dataset builder now writes a deterministic review queue and reports the
   actual content deficit.
 - Current state:

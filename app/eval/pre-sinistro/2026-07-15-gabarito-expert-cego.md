@@ -1,6 +1,6 @@
-# Gabarito de pré-sinistro — validação cega (Julio)
+# Gabarito de pré-sinistro — validação cega (Especialista)
 
-**Data:** 2026-07-15 · **Revisor:** Julio (corretor âncora) · **Modo: CEGO** — nenhuma resposta de modelo é mostrada. Você decide do zero, como faria no dia a dia.
+**Data:** 2026-07-15 · **Revisor:** Especialista (corretor âncora) · **Modo: CEGO** — nenhuma resposta de modelo é mostrada. Você decide do zero, como faria no dia a dia.
 
 **Escopo:** apenas as 4 seguradoras principais — **MAG, MetLife, Azos, Prudential**.
 

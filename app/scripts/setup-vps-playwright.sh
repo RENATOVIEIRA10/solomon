@@ -6,7 +6,7 @@
 # Run as root or with sudo.
 #
 # Usage:
-#   ssh root@104.131.187.118 "bash -s" < scripts/setup-vps-playwright.sh
+#   ssh root@<VPS_HOST> "bash -s" < scripts/setup-vps-playwright.sh
 #   # or copy to VPS and run:
 #   chmod +x setup-vps-playwright.sh && ./setup-vps-playwright.sh
 # =============================================================================
@@ -72,13 +72,13 @@ echo "Node.js: $node_version"
 echo ""
 echo "[3/5] Setting up SOLOMON project..."
 
-SOLOMON_DIR="/root/solomon"
+SOLOMON_DIR="${SOLOMON_DIR:-$HOME/solomon}"
 
 if [ ! -d "$SOLOMON_DIR" ]; then
   echo "Creating $SOLOMON_DIR..."
   mkdir -p "$SOLOMON_DIR"
   echo "NOTE: Copy the app/ directory from your local machine:"
-  echo "  scp -r D:/repos/solomon/app root@104.131.187.118:/root/solomon/"
+  echo "  scp -r D:/repos/solomon/app root@<VPS_HOST>:<REPO_DIR>/"
 fi
 
 if [ -d "$SOLOMON_DIR/app" ]; then
@@ -124,7 +124,7 @@ if [ -d "$SOLOMON_DIR/app" ]; then
     echo "WARNING: No .env file found. Create one with:"
     echo ""
     echo "  cat > $SOLOMON_DIR/app/.env << 'EOF'"
-    echo "  SUPABASE_URL=https://ohmoyfbtfuznhlpjcbbk.supabase.co"
+    echo "  SUPABASE_URL=https://<SUPABASE_PROJECT_REF>.supabase.co"
     echo "  SUPABASE_SERVICE_ROLE_KEY=your-key-here"
     echo "  OPENAI_API_KEY=your-key-here"
     echo "  EOF"

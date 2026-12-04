@@ -5,8 +5,13 @@ const dotenv = require('dotenv');
 
 dotenv.config({ path: path.join(__dirname, '../.env.ragas.local') });
 
-const PROJECT_REF = process.env.SUPABASE_PROJECT_REF || 'ohmoyfbtfuznhlpjcbbk';
+const PROJECT_REF = process.env.SUPABASE_PROJECT_REF;
 const TOKEN = process.env.SUPABASE_ACCESS_TOKEN;
+
+if (!PROJECT_REF) {
+  console.error('Error: SUPABASE_PROJECT_REF is required.');
+  process.exit(1);
+}
 
 if (!TOKEN) {
   console.error('Error: SUPABASE_ACCESS_TOKEN is required to apply migrations via Management API.');

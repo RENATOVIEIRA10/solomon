@@ -417,7 +417,7 @@ export const SHADOW_EVAL_QUESTIONS: readonly ShadowEvalQuestion[] = [
       'Qual o periodo de carencia para suicidio no Seguro Vida Inteira da Prudential?',
     expectedTokens: ['carencia', 'suicidio', 'dois anos', 'vida inteira'],
     notes:
-      'Julio-validated ground_truth: "2 anos a contar da contratacao". The Prudential CG always writes the period as "dois anos" / "2 (dois) anos" / "2 (dois) primeiros anos" -- literal "2 anos" appears in zero chunks across legacy and shadow corpora (slice 3B.7.8 audit, PR #45). Token uses "dois anos" so the proxy substring matches the document phrasing while staying case+accent insensitive. Tokens cover the right clause (carencia + suicidio) and the right product (vida inteira) plus the literal period. Scope=conditions: clause lives in conditions_pdf.',
+      'Especialista-validated ground_truth: "2 anos a contar da contratacao". The Prudential CG always writes the period as "dois anos" / "2 (dois) anos" / "2 (dois) primeiros anos" -- literal "2 anos" appears in zero chunks across legacy and shadow corpora (slice 3B.7.8 audit, PR #45). Token uses "dois anos" so the proxy substring matches the document phrasing while staying case+accent insensitive. Tokens cover the right clause (carencia + suicidio) and the right product (vida inteira) plus the literal period. Scope=conditions: clause lives in conditions_pdf.',
   },
   {
     id: 'Q17',
@@ -426,7 +426,7 @@ export const SHADOW_EVAL_QUESTIONS: readonly ShadowEvalQuestion[] = [
     question: 'O Seguro Temporario da Prudential tem renovacao automatica?',
     expectedTokens: ['temporario', 'renovacao', 'vigencia', 'apolice'],
     notes:
-      'Julio-validated: renovacao depends on whether temporario is cobertura base or opcional. Tokens span product (temporario) and the clause topic (renovacao/vigencia). Scope=conditions.',
+      'Especialista-validated: renovacao depends on whether temporario is cobertura base or opcional. Tokens span product (temporario) and the clause topic (renovacao/vigencia). Scope=conditions.',
   },
   {
     id: 'Q26',
@@ -436,7 +436,7 @@ export const SHADOW_EVAL_QUESTIONS: readonly ShadowEvalQuestion[] = [
       'Qual o numero minimo de vidas para contratar o VG Corporate da Prudential?',
     expectedTokens: ['vg corporate', 'vg express', '500 vidas'],
     notes:
-      'Audited in slice 3B.7.5 (docs/phase-2-pr3b7.5-q26-q37-token-audit.md). The Julio-validated ground truth (VG Corporate >500 vidas, VG Express 2-500) is PRODUCT-POSITIONING knowledge from commercial material — it does NOT live in any conditions_pdf or rate_table_pdf in the indexed Prudential corpus. Verified: "500 vidas" returns zero hits across all corpora; the only "vg corporate"/"vg express" hits are a synthetic metadata-header chunk legacy ingestion injects. Reclassified scope to out_of_scope_commercial so this question never feeds the stop signal. Kept in the harness for transparency about the legacy-ingestion artifact.',
+      'Audited in slice 3B.7.5 (docs/phase-2-pr3b7.5-q26-q37-token-audit.md). The Especialista-validated ground truth (VG Corporate >500 vidas, VG Express 2-500) is PRODUCT-POSITIONING knowledge from commercial material — it does NOT live in any conditions_pdf or rate_table_pdf in the indexed Prudential corpus. Verified: "500 vidas" returns zero hits across all corpora; the only "vg corporate"/"vg express" hits are a synthetic metadata-header chunk legacy ingestion injects. Reclassified scope to out_of_scope_commercial so this question never feeds the stop signal. Kept in the harness for transparency about the legacy-ingestion artifact.',
   },
   // --- comparison (6) — Q31/32/36/37 conditions, Q38/Q39 control_rate_table ---
   {

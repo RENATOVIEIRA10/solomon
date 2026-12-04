@@ -4,7 +4,7 @@ _Read-only audit. No code, schema, data, or migration changed. Generated 2026-05
 
 **Issue:** [#13 — Phase 2: Azure DI Layout redesign for conditions_pdf retrieval](https://github.com/RENATOVIEIRA10/SOLOMON-/issues/13)
 **Driver:** Phase 7 baseline (run `20260514_182346`) measured `comparison` CP≈0.13 and `concept` weak (CP=0.41, CR=0.33). This audit finds the root cause in the ingestion pipeline and proposes the redesign.
-**Sources of truth:** Supabase produto `ohmoyfbtfuznhlpjcbbk` (live queries) + repo at `master` HEAD `6f723bd`.
+**Sources of truth:** Supabase produto `<SUPABASE_PROJECT_REF>` (live queries) + repo at `master` HEAD `6f723bd`.
 
 ---
 

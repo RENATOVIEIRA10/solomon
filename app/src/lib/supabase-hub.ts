@@ -1,10 +1,10 @@
 import { createClient } from '@supabase/supabase-js'
 
-// Host canônico do agentes-hub (projeto zwnlpumonvkrghoxnddd no Supabase).
+// Host canônico do agentes-hub (projeto hub no Supabase).
 //
 // Se createHubClient resolver a URL via fallback (MANAGED_SUPABASE_*
 // ausente) e cair em outro projeto (ex: NEXT_PUBLIC_SUPABASE_URL
-// apontando para o projeto produto ohmoyfbtfuznhlpjcbbk), os calls
+// apontando para o projeto produto), os calls
 // falham com mensagens genéricas (RLS, "relation eval_jobs does not
 // exist") — exatamente o que aconteceu em prod 2026-06-23 quando
 // MANAGED_SUPABASE_URL/KEY não estavam configuradas no Vercel.
@@ -22,7 +22,7 @@ export function createHubClient() {
   }
 
   // Validação de host por igualdade exata (nao .includes) — evita que URLs
-  // tipo "https://zwnlpumonvkrghoxnddd.supabase.co.attacker.com" passem.
+  // tipo "https://<hub-host>.attacker.com" passem.
   let resolvedHost: string
   try {
     resolvedHost = new URL(url).host

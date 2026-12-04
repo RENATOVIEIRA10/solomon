@@ -1,4 +1,4 @@
-# Revisao SOLOMON com Julio (20260420)
+# Revisao SOLOMON com Especialista (20260420)
 
 **24 perguntas** precisam do teu olho de corretor antes da gente fechar o baseline.
 

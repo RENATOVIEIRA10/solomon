@@ -4,7 +4,7 @@ _Generated 2026-05-17. Authorized by CEO after PR #47 (slice 3B.7.10) falsified 
 
 **Predecessor chain:** PR #45 (Q16 audit) → PR #46 (token fix) → PR #47 (K=20 falsification) → **PR #48 (this slice)**.
 
-Per CEO authorization: the keyword-overlap proxy reached its evidentiary limit on Q16's `vida inteira` residual. This slice replaces the substring proxy with an LLM-judge that reads contexts vs the Julio-validated ground truth.
+Per CEO authorization: the keyword-overlap proxy reached its evidentiary limit on Q16's `vida inteira` residual. This slice replaces the substring proxy with an LLM-judge that reads contexts vs the Especialista-validated ground truth.
 
 ## 1. Design
 
@@ -16,7 +16,7 @@ Both metrics are 100% retrieval-quality: they read `(question, retrieved_context
 1. Embed the question via `text-embedding-3-small` (same model as production `embedder.ts`).
 2. Dispatch the embedding to both Supabase RPCs with `match_count=10`, `match_threshold=0.0`, `filter_insurer_id=Prudential do Brasil` — same args, same insurer, no parameter divergence.
 3. Capture retrieved chunks; reduce to plain-text contexts (headings prefix mirrors `getScoringText` so the judge sees the same surface the proxy did).
-4. Pull Julio-validated `ground_truth` for each question id from `app/eval/ragas/questions.jsonl`.
+4. Pull Especialista-validated `ground_truth` for each question id from `app/eval/ragas/questions.jsonl`.
 5. Build Ragas `Dataset` over all 18 rows with `(user_input, retrieved_contexts, reference)`.
 6. Run Ragas `evaluate()` with the two metrics, judge = Gemini 2.5 Flash, embeddings = `text-embedding-3-small`.
 7. Re-attach `id / scope / corpus` by row position (Ragas 0.2.x drops extra columns) → per-row CSV + per-scope JSON aggregates + Markdown report.
@@ -117,7 +117,7 @@ Smoke confirms the harness works end-to-end and that Q16 CR is **a tie at 0.500*
 
 6. **Q36 is an inversion.** Legacy gets CR=0.250 with CP=0.000 (the relevant chunk is buried); shadow gets CP=0.833 with CR=0.000 (precision is high on the wrong axis). Net effect on aggregate: legacy +0.125 CR vs shadow +0.083 CP gap-on-average — but the aggregate still tilts shadow.
 
-7. **Absolute scores are low.** Aggregate CR of 0.167 (shadow) / 0.125 (legacy) means even the better corpus surfaces only ~16% of the Julio-validated ground truth on average. This is not a state for production-quality answers; it is, however, a **clean comparative signal** that says shadow is the better corpus for the same retrieval workload. Promotion design should land first; absolute-quality work (answer generation, faithfulness, larger top-K, hybrid retrieval) is the natural next phase.
+7. **Absolute scores are low.** Aggregate CR of 0.167 (shadow) / 0.125 (legacy) means even the better corpus surfaces only ~16% of the Especialista-validated ground truth on average. This is not a state for production-quality answers; it is, however, a **clean comparative signal** that says shadow is the better corpus for the same retrieval workload. Promotion design should land first; absolute-quality work (answer generation, faithfulness, larger top-K, hybrid retrieval) is the natural next phase.
 
 8. **Control aggregates regress as designed.** Q38/Q39 (rate_table_pdf questions) — shadow scores 0 because the shadow corpus is `conditions_pdf` only by contract. Reported but informational; does not gate.
 

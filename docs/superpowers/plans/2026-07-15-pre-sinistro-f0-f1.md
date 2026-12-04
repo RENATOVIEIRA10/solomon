@@ -2,11 +2,11 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Subir a qualidade do trilho de pré-sinistro — medir com correctness (gabarito Julio) sob gate de matriz de confusão, trocar o gerador para Sonnet 4.6 com fallback provider-safe, e consertar o retrieval reusando o pipeline hybrid+rerank que o oráculo já tem.
+**Goal:** Subir a qualidade do trilho de pré-sinistro — medir com correctness (gabarito Especialista) sob gate de matriz de confusão, trocar o gerador para Sonnet 4.6 com fallback provider-safe, e consertar o retrieval reusando o pipeline hybrid+rerank que o oráculo já tem.
 
 **Architecture:** F0 monta a fundação de medição (JSON caller provider-agnostic com fail-closed; harness de correctness + A/B pareado). F1 conserta a causa comprovada (retrieval de 8 chunks sem hybrid/rerank) portando `hybridSearch` + `rerankWithCohere` + multi-query, com dois valores de k e evidência por-claim. Nada liga o trilho em produção; `humanReviewRequired` permanece `true`.
 
-**Tech Stack:** TypeScript, Next.js 16, `@anthropic-ai/sdk`, OpenRouter (gateway), pgvector (Supabase produto `ohmoyfbtfuznhlpjcbbk`), Cohere rerank. Sem test runner — harnesses standalone via `npx tsx`.
+**Tech Stack:** TypeScript, Next.js 16, `@anthropic-ai/sdk`, OpenRouter (gateway), pgvector (Supabase produto `<SUPABASE_PROJECT_REF>`), Cohere rerank. Sem test runner — harnesses standalone via `npx tsx`.
 
 ## Global Constraints
 
@@ -25,7 +25,7 @@
 - `app/src/services/rag/llm-router.ts` — **novo**. `resolveProviderChain(model)` puro + `callStructuredJson()` com fail-closed. Isola a decisão de roteamento (testável sem rede) da execução.
 - `app/src/services/rag/llm.ts` — **modificar**. Exportar `callAnthropicJsonDirect`; `callStructuredJson` consome `callOpenRouter` + `callAnthropicJsonDirect`.
 - `app/src/services/rag/pre-sinistro.ts` — **modificar**. Trocar `callGeminiJson`→`callStructuredJson`; `PRE_SINISTRO_MODEL`; retrieval hybrid+dois-k+rerank; multi-query; `claimEvidence`; `humanReviewRequired = true`.
-- `app/scripts/phase2/julio-gabarito-parser.ts` + `.test.ts` — **novo**. Parseia o MD cego do Julio.
+- `app/scripts/phase2/expert-gabarito-parser.ts` + `.test.ts` — **novo**. Parseia o MD cego do Especialista.
 - `app/scripts/phase2/pre-sinistro-correctness.ts` — **novo**. Harness correctness + matriz de confusão + A/B pareado (mesmo contexto).
 - `app/scripts/phase2/confusion-matrix.ts` + `.test.ts` — **novo**. Matriz de confusão com custo assimétrico (lógica pura).
 - `app/scripts/phase2/pre-sinistro-claim-evidence.test.ts` — **novo**. Valida chunk_ids por claim.
@@ -236,7 +236,7 @@ Expected: PASS (sem erro de tipo; `callStructuredJson` retorna `{text, model, to
 - [ ] **Step 4: Smoke na VPS (integração, 1 caso)**
 
 Run (na VPS, worktree isolado): reusar o harness existente com 1 pergunta para confirmar que o Sonnet responde JSON válido pelo novo caminho:
-`cd /root/solomon/eval-faithfulness/app && npx tsx --tsconfig scripts/tsconfig.json scripts/phase2/pre-sinistro-faithfulness.ts` (deve logar `via OpenRouter (anthropic/claude-sonnet-4.6)` sem erro de parse).
+`cd <REPO_DIR>/eval-faithfulness/app && npx tsx --tsconfig scripts/tsconfig.json scripts/phase2/pre-sinistro-faithfulness.ts` (deve logar `via OpenRouter (anthropic/claude-sonnet-4.6)` sem erro de parse).
 Expected: veredictos gerados, sem exception de provider.
 
 - [ ] **Step 5: Commit**
@@ -248,20 +248,20 @@ git commit -m "feat(pre-sinistro): gerador Sonnet 4.6 + humanReview sempre (fora
 
 ---
 
-## Task 3: Parser do gabarito cego do Julio
+## Task 3: Parser do gabarito cego do Especialista
 
 **Files:**
-- Create: `app/scripts/phase2/julio-gabarito-parser.ts`
-- Test: `app/scripts/phase2/julio-gabarito-parser.test.ts`
+- Create: `app/scripts/phase2/expert-gabarito-parser.ts`
+- Test: `app/scripts/phase2/expert-gabarito-parser.test.ts`
 
 **Interfaces:**
 - Produces: `parseGabarito(md: string): GabaritoEntry[]` onde `interface GabaritoEntry { id: string; insurer: string; product: string; verdict: "COBERTO"|"NAO_COBERTO"|"RISCO"|null; decisiveClause: string|null; missingFacts: string|null; confidence: "alta"|"media"|"baixa"|null; justification: string|null }`.
 
-- [ ] **Step 1: Write the failing test** — `app/scripts/phase2/julio-gabarito-parser.test.ts`
+- [ ] **Step 1: Write the failing test** — `app/scripts/phase2/expert-gabarito-parser.test.ts`
 
 ```ts
 import assert from "node:assert/strict";
-import { parseGabarito } from "./julio-gabarito-parser";
+import { parseGabarito } from "./expert-gabarito-parser";
 
 let passed = 0, total = 0;
 function check(name: string, fn: () => void) { total++; fn(); passed++; console.log("ok -", name); }
@@ -290,10 +290,10 @@ process.exit(passed === total ? 0 : 1);
 
 - [ ] **Step 2: Run test to verify it fails**
 
-Run: `cd app && npx tsx scripts/phase2/julio-gabarito-parser.test.ts`
+Run: `cd app && npx tsx scripts/phase2/expert-gabarito-parser.test.ts`
 Expected: FAIL — módulo não existe.
 
-- [ ] **Step 3: Write implementation** — `app/scripts/phase2/julio-gabarito-parser.ts`
+- [ ] **Step 3: Write implementation** — `app/scripts/phase2/expert-gabarito-parser.ts`
 
 ```ts
 export interface GabaritoEntry {
@@ -338,16 +338,16 @@ export function parseGabarito(md: string): GabaritoEntry[] {
 
 - [ ] **Step 4: Run test to verify it passes**
 
-Run: `cd app && npx tsx scripts/phase2/julio-gabarito-parser.test.ts`
+Run: `cd app && npx tsx scripts/phase2/expert-gabarito-parser.test.ts`
 Expected: PASS — `2/2 passed`.
 
 - [ ] **Step 5: Register npm script + commit**
 
-Add to `app/package.json` scripts: `"phase2:julio-parser:test": "tsx --tsconfig scripts/tsconfig.json scripts/phase2/julio-gabarito-parser.test.ts"`.
+Add to `app/package.json` scripts: `"phase2:expert-parser:test": "tsx --tsconfig scripts/tsconfig.json scripts/phase2/expert-gabarito-parser.test.ts"`.
 
 ```bash
-git add app/scripts/phase2/julio-gabarito-parser.ts app/scripts/phase2/julio-gabarito-parser.test.ts app/package.json
-git commit -m "feat(eval): parser do gabarito cego do Julio (F0)"
+git add app/scripts/phase2/expert-gabarito-parser.ts app/scripts/phase2/expert-gabarito-parser.test.ts app/package.json
+git commit -m "feat(eval): parser do gabarito cego do Especialista (F0)"
 ```
 
 ---
@@ -444,9 +444,9 @@ Estrutura (roda na VPS; um único retrieval por caso, os DOIS modelos julgam o M
 
 ```ts
 // Para cada caso do gabarito: recupera contexto UMA vez, gera com Sonnet e com
-// Gemini (controle) sobre os MESMOS chunks, compara veredicto vs gold do Julio.
+// Gemini (controle) sobre os MESMOS chunks, compara veredicto vs gold do Especialista.
 import { readFileSync } from "node:fs";
-import { parseGabarito } from "./julio-gabarito-parser";
+import { parseGabarito } from "./expert-gabarito-parser";
 import { scoreConfusion, type Verdict } from "./confusion-matrix";
 import { analyzePreSinistro } from "../../src/services/rag/pre-sinistro";
 
@@ -667,11 +667,11 @@ git commit -m "feat(pre-sinistro): evidencia por claim (chunkIds), juridico nao-
 
 ## Dependências externas (bloqueios humanos)
 
-- **Gabarito do Julio** (`app/eval/pre-sinistro/2026-07-15-gabarito-julio-cego.md`): a Task 4 (correctness/A-B) só produz números depois que o Julio preencher Q46–Q65. As Tasks 1–3, 5–7 não dependem disso.
-- **A/B pareado + gate** rodam na VPS após Julio; a promoção do Sonnet (vs Gemini controle) é decisão pós-dados.
+- **Gabarito do Especialista** (`app/eval/pre-sinistro/2026-07-15-gabarito-expert-cego.md`): a Task 4 (correctness/A-B) só produz números depois que o Especialista preencher Q46–Q65. As Tasks 1–3, 5–7 não dependem disso.
+- **A/B pareado + gate** rodam na VPS após Especialista; a promoção do Sonnet (vs Gemini controle) é decisão pós-dados.
 
 ## Self-Review (feito)
 
-- **Cobertura da spec:** adapter provider-agnostic (T1) ✓ · Sonnet 4.6 + humanReview (T2) ✓ · gabarito Julio (T3, + pacote já commitado) ✓ · métrica dupla/matriz/A-B (T4) ✓ · dois-k + hybrid + rerank reusados (T5) ✓ · multi-query (T6) ✓ · evidência por claim + jurídico não-validado (T7) ✓ · fail-closed (T1) ✓.
+- **Cobertura da spec:** adapter provider-agnostic (T1) ✓ · Sonnet 4.6 + humanReview (T2) ✓ · gabarito Especialista (T3, + pacote já commitado) ✓ · métrica dupla/matriz/A-B (T4) ✓ · dois-k + hybrid + rerank reusados (T5) ✓ · multi-query (T6) ✓ · evidência por claim + jurídico não-validado (T7) ✓ · fail-closed (T1) ✓.
 - **Ordem real:** T1→T2 (F0 código) · T3 (parser) · T5→T6→T7 (F1 retrieval/claims) · T4 fecha por último (precisa de `precomputedResults` da T5). Marcado.
 - **Sem placeholders de código:** assinaturas reais (`hybridSearchWithEmbedding`, `rerankWithCohere`, `callOpenRouter`, client `Anthropic`) confirmadas no código. O único bloco descritivo (harness A/B da T4) é intencionalmente esboço porque depende da T5 + gabarito.

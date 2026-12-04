@@ -29,10 +29,10 @@ export function parseGabarito(md: string): GabaritoEntry[] {
     const header = lines[0];
     const idm = header.match(/^(Q\d+)\s*—\s*(.+?)\s*·\s*(.+)$/);
     if (!idm) continue;
-    // Join the RESPOSTA block (not just its first physical line): Julio's
+    // Join the RESPOSTA block (not just its first physical line): Especialista's
     // justification often wraps onto a second line, and fields after the wrap
     // would otherwise parse as null even when filled in. Bounded to the first
-    // blank line after the marker — Julio's RESPOSTA paragraph is always
+    // blank line after the marker — Especialista's RESPOSTA paragraph is always
     // followed by a blank line before `---`/next `###` — so we don't absorb
     // the rest of the block (separator, next heading, file footer) when the
     // last field on the line lacks a trailing `|`.

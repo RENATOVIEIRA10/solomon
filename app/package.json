@@ -55,7 +55,7 @@
     "phase2:odl:shadow-eval": "tsx --tsconfig scripts/tsconfig.json scripts/phase2/opendataloader-shadow-eval.ts",
     "phase2:mag-noise-exclude": "tsx --tsconfig scripts/tsconfig.json scripts/phase2/mag-noise-exclude.ts",
     "phase2:corpus-routing-loader:test": "tsx --tsconfig scripts/tsconfig.json scripts/phase2/corpus-routing-loader.test.ts",
-    "phase2:julio-parser:test": "tsx --tsconfig scripts/tsconfig.json scripts/phase2/julio-gabarito-parser.test.ts",
+    "phase2:expert-parser:test": "tsx --tsconfig scripts/tsconfig.json scripts/phase2/expert-gabarito-parser.test.ts",
     "phase2:pre-sinistro-flag:test": "tsx --tsconfig scripts/tsconfig.json scripts/phase2/pre-sinistro-flag.test.ts",
     "phase2:confusion-matrix:test": "tsx --tsconfig scripts/tsconfig.json scripts/phase2/confusion-matrix.test.ts",
     "phase2:citation-match:test": "tsx --tsconfig scripts/tsconfig.json scripts/phase2/pre-sinistro-citation-match.test.ts",

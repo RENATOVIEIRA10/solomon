@@ -22,9 +22,9 @@ Guardrails (per CEO):
   - Production reads continue at their own match_count.
 
 Run on VPS:
-  cd /root/solomon/repo/app/eval/ragas && source .venv/bin/activate
-  set -a && source /root/agents/config/.env \\
-         && source /root/solomon/repo/app/.env.local && set +a
+  cd <REPO_DIR>/app/eval/ragas && source .venv/bin/activate
+  set -a && source <AGENTS_ENV_FILE> \\
+         && source <REPO_DIR>/app/.env.local && set +a
   python run_shadow_eval.py
 
 Outputs in app/eval/ragas/results/shadow-<UTC>/:

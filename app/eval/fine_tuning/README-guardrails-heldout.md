@@ -41,7 +41,7 @@ Os campos `fine_tuned_answer` e `production_answer` sao preenchidos em runtime p
 
 ## Como executar pelo harness
 
-Rodar **na VPS** (104.131.187.118), nunca no notebook Windows (cold start + Bedrock requer AWS creds):
+Rodar **na VPS** (<VPS_HOST>), nunca no notebook Windows (cold start + Bedrock requer AWS creds):
 
 ```bash
 python app/scripts/compare-bedrock-sft.py \

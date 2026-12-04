@@ -3,7 +3,7 @@
 **Data:** 2026-05-16
 **Branch:** `ops/stop-hook-light`
 **Issue:** #36 (Ops backlog: Claude Code autonomous workflow rollout)
-**Repo:** SOLOMON (`/root/solomon/repo`)
+**Repo:** SOLOMON (`<REPO_DIR>`)
 **Operador:** Claude Opus 4.7 via SSH desde notebook
 
 ---

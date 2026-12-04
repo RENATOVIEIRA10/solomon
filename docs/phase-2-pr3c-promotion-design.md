@@ -62,7 +62,7 @@ The RPC `match_shadow_documents` (migration `20260516140000_match_shadow_documen
 | Surface | Purpose | State |
 |---|---|---|
 | Langfuse (`src/services/rag/llm.ts:46`) | LLM call traces, latency, model | Active in production |
-| `eval_runs` table (agentes-hub `zwnlpumonvkrghoxnddd`) | Offline Ragas eval rows | Active; used by `run_eval.py` + `run_shadow_eval.py` |
+| `eval_runs` table (agentes-hub `<HUB_PROJECT_REF>`) | Offline Ragas eval rows | Active; used by `run_eval.py` + `run_shadow_eval.py` |
 | Vercel logs | App stdout | Active |
 | Console logs in `ask()` etc. | Per-request retrieval tracing | Active |
 
@@ -324,7 +324,7 @@ This is the key safety feature of the activation slice: we get real production t
 
 #### 3.10.3 Per-broker canary (NEW, optional, in the activation slice)
 
-If preview-only looks healthy, before flipping all of Prudential to shadow we can do a per-broker canary: a column `corpus_routing.canary_broker_ids uuid[]` (optional, NOT in v1 of the schema) limits `mode='shadow'` to a hand-picked list of brokers. Julio + 1–2 others first; observe; then drop the canary list to flip everyone on Prudential.
+If preview-only looks healthy, before flipping all of Prudential to shadow we can do a per-broker canary: a column `corpus_routing.canary_broker_ids uuid[]` (optional, NOT in v1 of the schema) limits `mode='shadow'` to a hand-picked list of brokers. Especialista + 1–2 others first; observe; then drop the canary list to flip everyone on Prudential.
 
 ## 4. Stop criteria (when to abort activation, per CEO request)
 
@@ -348,7 +348,7 @@ Forward path:
 2. **Slice 3C-a — scaffold** (next): land `src/config/corpus-routing.ts` + types + unit tests. Wire it into `search.ts` but with **`SHADOW_CORPUS_ALLOWLIST=""`** and **no `corpus_routing` table yet** → behavior identical to today. Two-layer assertion that the system boots in legacy-only mode.
 3. **Slice 3C-b — telemetry**: add migration for `retrieval_traces` + `corpus_routing`; wire trace writes; verify `retrieval_traces` populates with `corpus='legacy'` for every request. Still zero shadow traffic.
 4. **Slice 3C-c — preview-only**: enable `SHADOW_PREVIEW_MODE=true` for Prudential traffic. Both retrievals run; legacy serves. Observe for **≥ 7 days** OR ≥ 5000 Prudential queries (whichever first).
-5. **Slice 3C-d — canary**: if preview-only telemetry stays clean (no error spike, p95 latency within bound, shadow chunks-returned distribution matches expectations), flip `corpus_routing.mode='shadow'` for Prudential AND keep canary list with **Julio only**. Observe ≥ 48 h.
+5. **Slice 3C-d — canary**: if preview-only telemetry stays clean (no error spike, p95 latency within bound, shadow chunks-returned distribution matches expectations), flip `corpus_routing.mode='shadow'` for Prudential AND keep canary list with **Especialista only**. Observe ≥ 48 h.
 6. **Slice 3C-e — full Prudential**: drop canary; all Prudential single-insurer queries go to shadow. Observe ≥ 7 days.
 7. **Slice 3D** (separate milestone): v3 row janitor; Azos/MAG shadow ingestion (re-uses the slice-3B chunker); per-insurer activation reuses this design.
 

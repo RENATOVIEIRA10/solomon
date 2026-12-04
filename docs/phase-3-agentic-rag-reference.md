@@ -28,7 +28,7 @@ Agentic RAG com os componentes:
 - **Retry loop** — re-roteia / re-busca quando critic reprova (ex.: troca insurer no scope, expande seção)
 - **Citation validator** — verifica que cada claim sai do contexto recuperado (não alucina)
 - **Answer critic** — avalia coerência e completude antes de devolver ao corretor
-- **Memory/feedback** — preferências por corretor, padrões de erro, escalates do Julio
+- **Memory/feedback** — preferências por corretor, padrões de erro, escalates do Especialista
 - **Observability/eval** — tracing por etapa, custo por trilho, RAGAS rolling com baseline
 
 ## Inspirações concretas
@@ -63,7 +63,7 @@ Agentic RAG com os componentes:
 
 - O `rate-lookup.ts` do trilho 1 já é "agent-like" — decide fast path determinístico antes de chamar LLM. Phase 3 generaliza esse padrão para um router de trilhos.
 - O `compare.ts` (compareInsurers) já tem 2 chamadas LLM seriais (decompose + compare). Phase 3 expõe isso como agentes nomeados com contratos explícitos de entrada/saída e tracing per-step.
-- Hermes (VPS) já roda como agente comandado por escalates (`/root/cockpit/tools/escalate.sh`). Padrão de mensagens entre agentes já existe na infra — Phase 3 escala isso para dentro do SOLOMON (in-process e cross-process).
+- Hermes (VPS) já roda como agente comandado por escalates (`<TOOLS_DIR>/escalate.sh`). Padrão de mensagens entre agentes já existe na infra — Phase 3 escala isso para dentro do SOLOMON (in-process e cross-process).
 - Multi-judge Ragas (PR Phase 1) já é um pré-padrão de "answer critic" — quando 2 judges divergem, é sinal de hard case que merece retry/escalate.
 
 ## Referências externas

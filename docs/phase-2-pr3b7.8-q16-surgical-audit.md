@@ -9,7 +9,7 @@ _Generated 2026-05-17. Read-only investigation. No promotion, no DELETE, no read
 > Qual o periodo de carencia para suicidio no Seguro Vida Inteira da Prudential?
 
 **Current `expectedTokens`:** `['carencia', 'suicidio', '2 anos', 'vida inteira']`
-**Julio-validated ground truth (`questions.jsonl`):** _"2 anos a contar da contratação da apólice."_
+**Especialista-validated ground truth (`questions.jsonl`):** _"2 anos a contar da contratação da apólice."_
 
 **Method:** embed the question once via the production OpenAI model, dispatch to `match_documents` and `match_shadow_documents` with the same args used by the harness (`match_count=10`, `match_threshold=0.0`, Prudential insurer filter), then dump every returned chunk with per-token presence + the chunk's `source_url`, `metadata.page`, `metadata.section`. Plus broad SQL searches for the canonical phrasing across the corpus.
 

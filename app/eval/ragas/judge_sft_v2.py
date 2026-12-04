@@ -10,8 +10,8 @@ via Anthropic nativa (JUDGE_BACKEND=anthropic) para evitar self-preference em
 dados de TREINO.
 
 Rodar na VPS:
-  cd /root/solomon/repo/app/eval/ragas && source .venv/bin/activate
-  set -a && source /root/agents/config/.env && source ../../.env.local && set +a
+  cd <REPO_DIR>/app/eval/ragas && source .venv/bin/activate
+  set -a && source <AGENTS_ENV_FILE> && source ../../.env.local && set +a
   JUDGE_BACKEND=anthropic RAGAS_MAX_WORKERS=4 python judge_sft_v2.py
 """
 from __future__ import annotations

@@ -49,20 +49,20 @@ The script enforces both branches: see § 5.
 The script reads `NEXT_PUBLIC_SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` from the environment. On the VPS this is satisfied by `app/.env.local`.
 
 ```bash
-ssh root@104.131.187.118
-cd /root/solomon/repo/app/eval/ragas && source .venv/bin/activate
-set -a && source /root/solomon/repo/app/.env.local && set +a
+ssh root@<VPS_HOST>
+cd <REPO_DIR>/app/eval/ragas && source .venv/bin/activate
+set -a && source <REPO_DIR>/app/.env.local && set +a
 
 # Default: last 7 days, Prudential, stdout
-python /root/solomon/repo/app/scripts/phase2/preview-window-report.py
+python <REPO_DIR>/app/scripts/phase2/preview-window-report.py
 
 # Wider window, save to file
-python /root/solomon/repo/app/scripts/phase2/preview-window-report.py \
+python <REPO_DIR>/app/scripts/phase2/preview-window-report.py \
   --days 14 \
   --out /tmp/preview-report-$(date -u +%Y%m%d).md
 
 # Different insurer (future slices may add Azos/MAG to the preview list)
-python /root/solomon/repo/app/scripts/phase2/preview-window-report.py --insurer Prudential
+python <REPO_DIR>/app/scripts/phase2/preview-window-report.py --insurer Prudential
 ```
 
 The script is **read-only**: it issues `SELECT` against `retrieval_traces` and `corpus_routing` via PostgREST. No `INSERT`, no `UPDATE`, no `DELETE` anywhere.
@@ -136,10 +136,10 @@ vercel deploy --prod --force
 then observe for ≥ 7 days OR ≥ 5000 Prudential single-insurer paired queries. When ready, run the report:
 
 ```bash
-ssh root@104.131.187.118
-cd /root/solomon/repo/app/eval/ragas && source .venv/bin/activate
-set -a && source /root/solomon/repo/app/.env.local && set +a
-python /root/solomon/repo/app/scripts/phase2/preview-window-report.py --out /tmp/3c-c-preview-report.md
+ssh root@<VPS_HOST>
+cd <REPO_DIR>/app/eval/ragas && source .venv/bin/activate
+set -a && source <REPO_DIR>/app/.env.local && set +a
+python <REPO_DIR>/app/scripts/phase2/preview-window-report.py --out /tmp/3c-c-preview-report.md
 ```
 
 and attach the output to the next authorization message. The verdict tells you which of 3C-d (canary), continued preview, or BLOCK is appropriate.

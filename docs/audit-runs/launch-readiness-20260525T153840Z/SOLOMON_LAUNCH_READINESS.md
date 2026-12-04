@@ -3,7 +3,7 @@
 **Tipo:** auditoria read-only (issue #56)
 **Data:** 2026-05-25 15:38 UTC
 **Auditor:** Claude (Opus) — sessão notebook
-**Escopo:** banco de produto `ohmoyfbtfuznhlpjcbbk` + agentes-hub `zwnlpumonvkrghoxnddd` + repo `SOLOMON-` @ `master` (df65e4a) + prod Vercel `app-atalaia.vercel.app`
+**Escopo:** banco de produto `<SUPABASE_PROJECT_REF>` + agentes-hub `<HUB_PROJECT_REF>` + repo `SOLOMON-` @ `master` (df65e4a) + prod Vercel `app-atalaia.vercel.app`
 **Garantia:** somente `SELECT`, leitura de repo, `git` read-only e probes HTTP sem custo. **Zero** migration, ingestão, embedder, promotion, canary ou DELETE. Nenhum dado de produto foi tocado.
 
 > Todos os números abaixo vêm de queries reais executadas nesta sessão, não de memória ou STATUS.md. Onde a documentação do projeto diverge da realidade do banco/código, isso está marcado como **DRIFT**.
@@ -15,7 +15,7 @@
 | Pergunta | Resposta | Confiança |
 |---|---|---|
 | 1. Pronto para **lançar** (venda ampla, multi-seguradora, multi-trilho)? | **NÃO** | alta |
-| 2. Pronto para **piloto controlado** (Julio + 1-3 corretores, escopo restrito)? | **SIM, condicional** | alta |
+| 2. Pronto para **piloto controlado** (Especialista + 1-3 corretores, escopo restrito)? | **SIM, condicional** | alta |
 | 3. Pronto para **venda ampla**? | **NÃO** | alta |
 
 **Tese em uma linha:** SOLOMON tem **um produto vendável hoje** — cotação determinística de vida (taxas/prêmios) para **MAG e Prudential** — embrulhado num produto **ainda imaturo** (oráculo conceitual de retrieval fraco, pre-sinistro nunca exercitado em prod e rodando em modelo diferente do documentado, dashboard sem autenticação). O piloto deve vender **só o trilho forte**; o resto é demo, não garantia.
@@ -118,7 +118,7 @@ Esta é a distinção mais importante do parecer. **O que existe no banco ≠ o 
 - `app/src/app/(app)/layout.tsx` só envolve `AppShell` — **nenhum guard de auth**. Login/signup são mockup (confirmado em memória `project_dashboard_auth_mockup`). Rotas `(app)` abertas a quem tiver a URL.
 - Probe prod: landing `GET /` → **200**. ✅ App no ar.
 - **0 conversas com canal `dashboard`** salvas — o chat do dashboard (stream) não persiste em `conversations`. Observabilidade do uso do dashboard é cega.
-- **Bloqueador para venda ampla:** sem auth, não há isolamento por corretor, billing, nem LGPD defensável. OK para piloto onde só o CEO/Julio têm a URL.
+- **Bloqueador para venda ampla:** sem auth, não há isolamento por corretor, billing, nem LGPD defensável. OK para piloto onde só o CEO/Especialista têm a URL.
 
 ### Compare (`/api/compare`) — 🟡 mesmo gargalo do trilho 2 + Gemini Flash.
 
@@ -139,7 +139,7 @@ Esta é a distinção mais importante do parecer. **O que existe no banco ≠ o 
 - **Drift notebook ↔ GitHub:** `master` local = `origin/master` = `df65e4a`, **0 ahead / 0 behind**. Sincronizado.
 - **PRs abertas:** apenas **#55** (Instagram Reel — criativo, não-produto) + **#56** (esta issue). **Nenhuma PR de produto pendente.** Os PRs de Fase 2 (#47-#54) já foram merged.
 - **Vercel:** prod no ar (200 na landing, 403 no webhook verify). Não há indício de drift Vercel↔master. Não foi possível re-verificar build interno da Vercel nesta sessão (CLI não instalada); evidência é o comportamento HTTP vivo.
-- **VPS:** não auditada ao vivo nesta sessão (sem SSH). O checkout canônico é `/root/solomon/repo/`; STATUS de sync por `sync_context` mostra última sessão notebook 2026-05-25.
+- **VPS:** não auditada ao vivo nesta sessão (sem SSH). O checkout canônico é `<REPO_DIR>/`; STATUS de sync por `sync_context` mostra última sessão notebook 2026-05-25.
 
 ---
 
@@ -150,7 +150,7 @@ Esta é a distinção mais importante do parecer. **O que existe no banco ≠ o 
 | Pre-sinistro = Claude Sonnet 4.6 | Código = `gemini-2.5-flash` (env `PRE_SINISTRO_MODEL`) |
 | Chat = Haiku 4.5 via OpenRouter | OpenRouter removido; Anthropic sem crédito; **prod serve Gemini 2.5 Flash** |
 | Filtro exclui não-vida | `tipo_produto` quase todo NULL → filtro inerte; auto/RE vaza |
-| STATUS.md "pronto pro Julio" baseline 2026-04-25 | Scoreboard é de antes da Fase 2; pre-sinistro listado como Sonnet (errado) |
+| STATUS.md "pronto pro Especialista" baseline 2026-04-25 | Scoreboard é de antes da Fase 2; pre-sinistro listado como Sonnet (errado) |
 | (implícito) shadow é o corpus melhor | Shadow existe mas está dark; legacy sujo é o servido |
 
 ---
@@ -158,7 +158,7 @@ Esta é a distinção mais importante do parecer. **O que existe no banco ≠ o 
 ## 10. Resposta direta às 10 perguntas
 
 1. **Pronto para lançar?** Não. Auth ausente, 2 dos 3 trilhos imaturos, modelo de produção diverge do documentado.
-2. **Pronto para piloto controlado?** Sim, **se** restrito a: trilho de cotação (MAG/Prudential) + oráculo single-insurer, usuários conhecidos (Julio + poucos), sem vender pre-sinistro.
+2. **Pronto para piloto controlado?** Sim, **se** restrito a: trilho de cotação (MAG/Prudential) + oráculo single-insurer, usuários conhecidos (Especialista + poucos), sem vender pre-sinistro.
 3. **Pronto para venda ampla?** Não. Falta auth, billing, isolamento por corretor, retrieval comparativo confiável, pre-sinistro validado, redundância de LLM.
 4. **Seguradoras realmente utilizáveis?** **Forte:** MAG e Prudential (cotação + condições). **Razoável (só oráculo de condições):** Zurich, Bradesco, Azos, Tokio, MetLife, SulAmérica, Porto, MAPFRE. **Fraca:** Icatu (catálogo sem texto), Santander Auto/RE (não-vida). **Inútil:** Caixa (1 chunk).
 5. **Quais têm condições gerais indexadas?** Todas exceto Caixa (1 chunk) e Icatu (137 chunks, fino). Volume real: Prudential 5.184, Zurich 3.793, Bradesco 1.893, Azos 1.385, MAG 404 (MAG é majoritariamente rate table).
@@ -174,7 +174,7 @@ Esta é a distinção mais importante do parecer. **O que existe no banco ≠ o 
 
 **Para liberar o piloto controlado (rápido):**
 1. Decidir o modelo do pre-sinistro e **desligar a venda desse trilho** até validar (ou subir 1 análise real e revisar).
-2. Comunicar a Julio que cotação (MAG/Prudential) é o trilho garantido; oráculo é "consulta de condição", não comparador.
+2. Comunicar a Especialista que cotação (MAG/Prudential) é o trilho garantido; oráculo é "consulta de condição", não comparador.
 
 **Antes de venda ampla (ordem de bloqueio):**
 1. Auth real no dashboard.

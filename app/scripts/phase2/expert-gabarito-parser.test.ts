@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { parseGabarito } from "./julio-gabarito-parser";
+import { parseGabarito } from "./expert-gabarito-parser";
 
 let passed = 0, total = 0;
 function check(name: string, fn: () => void) { total++; fn(); passed++; console.log("ok -", name); }

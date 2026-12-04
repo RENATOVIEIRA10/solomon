@@ -6,7 +6,7 @@
  * end-to-end run that only executes when the jar and a test PDF are present:
  *
  *   OPENDATALOADER_JAR=/path/opendataloader-pdf-cli.jar \
- *   ODL_TEST_PDF=/root/pixelrag-poc/pdfs/mag-vida-inteira.pdf \
+ *   ODL_TEST_PDF=<DATA_DIR>/pdfs/mag-vida-inteira.pdf \
  *   npm run phase2:odl:runner:test
  *
  * Standalone tsx, exit code 0/1. No network, no DB, no credentials.

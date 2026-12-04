@@ -15,13 +15,13 @@ SEGURANÇA (defesa em profundidade):
 Uso:
     python poll_eval_jobs.py [--dry-run]  # --dry-run: mostra o que faria, nao executa
 
-Env (lidos de /root/agents/config/.env ou exportados antes de chamar):
+Env (lidos de <AGENTS_ENV_FILE> ou exportados antes de chamar):
     MANAGED_SUPABASE_URL   — URL do agentes-hub
     MANAGED_SUPABASE_KEY   — service role key do agentes-hub
     (+ as envs que run_eval.py precisa: ANTHROPIC_API_KEY, GEMINI_API_KEY, etc.)
 
 Crontab (instalar na VPS, ver docs/ops/eval-trigger-queue.md):
-    */5 * * * * /root/solomon/repo/app/eval/ragas/.venv/bin/python /root/solomon/repo/app/eval/ragas/poll_eval_jobs.py >> /var/log/solomon-eval-poller.log 2>&1
+    */5 * * * * <REPO_DIR>/app/eval/ragas/.venv/bin/python <REPO_DIR>/app/eval/ragas/poll_eval_jobs.py >> /var/log/solomon-eval-poller.log 2>&1
 """
 from __future__ import annotations
 

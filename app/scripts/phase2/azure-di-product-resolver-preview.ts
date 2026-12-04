@@ -14,8 +14,8 @@
  *   - No read-path import, no indexer call, no rate-lookup, no promotion.
  *
  * Run from app/ on a machine with Supabase access (the VPS):
- *   set -a && source /root/solomon/.azure-di.env   # not needed (Azure unused)
- *   set -a && source /root/solomon/repo/app/.env.local && set +a
+ *   set -a && source <REPO_DIR>/.azure-di.env   # not needed (Azure unused)
+ *   set -a && source <REPO_DIR>/app/.env.local && set +a
  *   npm run phase2:azure-di:product-resolver:preview
  */
 

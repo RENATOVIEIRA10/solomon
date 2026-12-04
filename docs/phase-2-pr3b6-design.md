@@ -4,7 +4,7 @@ _Read-only design. No code, no migration, no DB write, no re-ingestion. Generate
 
 **Issue:** [#13 — Phase 2: Azure DI Layout redesign for `conditions_pdf` retrieval](https://github.com/RENATOVIEIRA10/SOLOMON-/issues/13)
 **Predecessor:** PR 3B.5 (shadow indexer + batch mode + ORPHAN_SUPERSET classification — closed, accepted by CEO 2026-05-16).
-**Sources of truth:** Supabase produto `ohmoyfbtfuznhlpjcbbk` (live queries this session), `docs/phase-2-pr3b-plan.md`, `docs/phase-2-azure-di-architecture.md`, slice 3B.5 audit reports under `docs/audit-runs/phase-2-pr3b5-*`.
+**Sources of truth:** Supabase produto `<SUPABASE_PROJECT_REF>` (live queries this session), `docs/phase-2-pr3b-plan.md`, `docs/phase-2-azure-di-architecture.md`, slice 3B.5 audit reports under `docs/audit-runs/phase-2-pr3b5-*`.
 
 > **Phase 2 mother-rule:** Phase 2 replaces the chunker. It does **not** tune the retriever to compensate for bad chunks. PR 3B.6 measures whether the new chunker delivers a real retrieval ganho; it does not promote.
 

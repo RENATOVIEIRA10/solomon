@@ -131,7 +131,7 @@ Motivos:
 1. **Validador LW3** (o degrau 3 ja planejado em `project_solomon_deferred.md`):
    - Haiku responde no chat (7s)
    - Em background, Kimi re-analisa resposta + chunks (3-5min)
-   - Se Kimi discorda em faithfulness → flag "baixa confianca" ou escalar pro Julio
+   - Se Kimi discorda em faithfulness → flag "baixa confianca" ou escalar pro Especialista
    - Usa o ganho de +3.3pp faithfulness sem a dor da latencia
 
 2. **Comparacoes offline pesadas**:

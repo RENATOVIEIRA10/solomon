@@ -70,7 +70,7 @@ for (const example of sourceExamples) {
 
 const reviewCandidates = [...uniqueSourceExamples.values()]
   .filter((example) => example.approved_for_sft !== true)
-  .filter((example) => example.needs_julio_review === false)
+  .filter((example) => example.needs_expert_review === false)
   .filter((example) => example.out_of_scope !== true)
   .filter(
     (example) =>
@@ -91,7 +91,7 @@ const reviewCandidates = [...uniqueSourceExamples.values()]
   }));
 
 const requiresExpertReview = [...uniqueSourceExamples.values()].filter(
-  (example) => example.approved_for_sft !== true && example.needs_julio_review === true
+  (example) => example.approved_for_sft !== true && example.needs_expert_review === true
 );
 
 fs.mkdirSync(outputDir, { recursive: true });

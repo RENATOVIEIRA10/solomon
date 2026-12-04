@@ -8,15 +8,15 @@
  *     modelos julgam o MESMO contexto via precomputedResults + modelOverride
  *     (Sonnet 4.6 = candidato; Gemini 2.5 Flash = controle). Persiste JSON
  *     por-caso incrementalmente. NAO precisa do gabarito preenchido — pode
- *     (e deve) rodar ANTES do Julio devolver, em modo cego.
+ *     (e deve) rodar ANTES do Especialista devolver, em modo cego.
  *
- *   score — cruza as predicoes persistidas com os veredictos do Julio no
+ *   score — cruza as predicoes persistidas com os veredictos do Especialista no
  *     gabarito e imprime a matriz de confusao custo-assimetrico de cada
  *     braco lado a lado + casos divergentes. So produz numeros depois que
- *     o Julio preencher.
+ *     o Especialista preencher.
  *
  * Roda na VPS (precisa de DB + chaves LLM):
- *   cd /root/solomon/repo/app
+ *   cd <REPO_DIR>/app
  *   set -a && source .env.local && set +a
  *   npm run phase2:pre-sinistro-correctness -- predict
  *   npm run phase2:pre-sinistro-correctness -- score
@@ -29,11 +29,11 @@ import { config as loadEnv } from "dotenv";
 
 loadEnv({ path: ".env.local", quiet: true });
 
-import { parseGabarito, type GabaritoEntry } from "./julio-gabarito-parser";
+import { parseGabarito, type GabaritoEntry } from "./expert-gabarito-parser";
 import { scoreConfusion, formatConfusion, type Verdict } from "./confusion-matrix";
 
 const GABARITO_PATH =
-  process.env.GABARITO_PATH ?? "eval/pre-sinistro/2026-07-15-gabarito-julio-cego.md";
+  process.env.GABARITO_PATH ?? "eval/pre-sinistro/2026-07-15-gabarito-expert-cego.md";
 const PREDICTIONS_PATH =
   process.env.PREDICTIONS_PATH ?? "eval/pre-sinistro/predictions-2026-07-15.json";
 
@@ -41,9 +41,9 @@ const SONNET_MODEL = "anthropic/claude-sonnet-4.6";
 const CONTROL_MODEL = "google/gemini-2.5-flash";
 
 /**
- * claimType canonico por caso. O gabarito MD nao carrega claimType (o Julio
+ * claimType canonico por caso. O gabarito MD nao carrega claimType (o Especialista
  * decide pelo texto livre); o pipeline precisa dele pro fan-out de sub-queries.
- * Mapa estatico — o gabarito esta congelado (ja foi enviado ao Julio).
+ * Mapa estatico — o gabarito esta congelado (ja foi enviado ao Especialista).
  */
 const CLAIM_TYPE: Record<string, string> = {
   Q46: "doenca_grave",
@@ -225,12 +225,12 @@ function score() {
   const gold = entries.filter((e): e is GabaritoEntry & { verdict: Verdict } => e.verdict !== null);
   if (gold.length === 0) {
     console.log(
-      `Gabarito ainda sem veredictos do Julio (0/${entries.length} preenchidos em ${GABARITO_PATH}).\n` +
-        `O predict pode rodar mesmo assim; o score espera o Julio.`
+      `Gabarito ainda sem veredictos do Especialista (0/${entries.length} preenchidos em ${GABARITO_PATH}).\n` +
+        `O predict pode rodar mesmo assim; o score espera o Especialista.`
     );
     process.exit(2);
   }
-  console.log(`Gabarito: ${gold.length}/${entries.length} casos com veredicto do Julio.\n`);
+  console.log(`Gabarito: ${gold.length}/${entries.length} casos com veredicto do Especialista.\n`);
 
   const pairs = (arm: "sonnet" | "control") =>
     gold
@@ -255,7 +255,7 @@ function score() {
     if (s !== e.verdict || c !== e.verdict) {
       console.log(
         `  ${e.id} gold=${e.verdict} sonnet=${s} control=${c}` +
-          ` | julio: ${e.decisiveClause ?? "-"} (conf ${e.confidence ?? "-"})`
+          ` | expert: ${e.decisiveClause ?? "-"} (conf ${e.confidence ?? "-"})`
       );
     }
   }

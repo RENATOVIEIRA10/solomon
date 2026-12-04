@@ -615,16 +615,16 @@ Deploy completo: dashboard na Vercel, bot na VPS, crons de atualizacao. Teste en
 3. Configurar crons na VPS:
    ```cron
    # Atualizar OPIN (diario, 3h da manha)
-   0 3 * * * cd /root/solomon && npx tsx scripts/ingest-opin.ts
+   0 3 * * * cd <REPO_DIR> && npx tsx scripts/ingest-opin.ts
 
    # Crawler sites MAG/MetLife/Azos (semanal, domingo 4h)
-   0 4 * * 0 cd /root/solomon && npx tsx scripts/crawl-sites.ts
+   0 4 * * 0 cd <REPO_DIR> && npx tsx scripts/crawl-sites.ts
 
    # Crawler SUSEP (semanal, domingo 5h)
-   0 5 * * 0 cd /root/solomon && npx tsx scripts/crawl-susep.ts
+   0 5 * * 0 cd <REPO_DIR> && npx tsx scripts/crawl-susep.ts
 
    # Crawler noticias (diario, 6h)
-   0 6 * * * cd /root/solomon && npx tsx scripts/crawl-news.ts
+   0 6 * * * cd <REPO_DIR> && npx tsx scripts/crawl-news.ts
    ```
 4. Teste end-to-end com socio:
    - Perguntar sobre Prudential Vida Inteira

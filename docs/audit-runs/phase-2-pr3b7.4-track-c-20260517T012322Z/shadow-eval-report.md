@@ -64,7 +64,7 @@ these rows **never feed the stop signal**.
 - expected tokens (4): `[carencia, suicidio, 2 anos, vida inteira]`
 - legacy matched: `[carencia, suicidio, vida inteira]` (3/4)
 - shadow matched: `[carencia, suicidio]` (2/4)
-- rationale: Julio-validated ground_truth: "2 anos a contar da contratacao". Tokens cover the right clause (carencia + suicidio) and the right product (vida inteira) plus the literal period. Scope=conditions: clause lives in conditions_pdf.
+- rationale: Especialista-validated ground_truth: "2 anos a contar da contratacao". Tokens cover the right clause (carencia + suicidio) and the right product (vida inteira) plus the literal period. Scope=conditions: clause lives in conditions_pdf.
 
 ### Q17 — concept (conditions)
 
@@ -73,7 +73,7 @@ these rows **never feed the stop signal**.
 - expected tokens (4): `[temporario, renovacao, vigencia, apolice]`
 - legacy matched: `[temporario, renovacao, vigencia, apolice]` (4/4)
 - shadow matched: `[temporario, renovacao, vigencia, apolice]` (4/4)
-- rationale: Julio-validated: renovacao depends on whether temporario is cobertura base or opcional. Tokens span product (temporario) and the clause topic (renovacao/vigencia). Scope=conditions.
+- rationale: Especialista-validated: renovacao depends on whether temporario is cobertura base or opcional. Tokens span product (temporario) and the clause topic (renovacao/vigencia). Scope=conditions.
 
 ### Q26 — concept (conditions)
 
@@ -82,7 +82,7 @@ these rows **never feed the stop signal**.
 - expected tokens (3): `[vg corporate, vg express, 500 vidas]`
 - legacy matched: `[vg corporate, vg express]` (2/3)
 - shadow matched: `[]` (0/3)
-- rationale: Julio-validated: VG Corporate >500 vidas, VG Express 2-500. Tokens are the two product names plus the threshold. Scope=conditions.
+- rationale: Especialista-validated: VG Corporate >500 vidas, VG Express 2-500. Tokens are the two product names plus the threshold. Scope=conditions.
 
 ### Q31 — comparison (conditions)
 

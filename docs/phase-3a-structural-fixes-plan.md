@@ -269,7 +269,7 @@ Judge: **Gemini 2.5 Flash** (matches the current production stack post-Wave A.2)
 
 ### 5.4 Execution location
 
-VPS (`104.131.187.118`, `/root/solomon/repo/app/eval/ragas`, per `CLAUDE.md`). Notebook is too small for the full run; the subset (20 questions) MIGHT fit on the notebook but the baseline answer is: VPS by default.
+VPS (`<VPS_HOST>`, `<REPO_DIR>/app/eval/ragas`, per `CLAUDE.md`). Notebook is too small for the full run; the subset (20 questions) MIGHT fit on the notebook but the baseline answer is: VPS by default.
 
 ### 5.5 Persistence
 

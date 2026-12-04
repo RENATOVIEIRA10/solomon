@@ -75,7 +75,7 @@ legacy's structured-data injection behavior; **never feed the stop signal**.
 - expected tokens (4): `[carencia, suicidio, 2 anos, vida inteira]`
 - legacy matched: `[carencia, suicidio, vida inteira]` (3/4)
 - shadow matched: `[carencia, suicidio]` (2/4)
-- rationale: Julio-validated ground_truth: "2 anos a contar da contratacao". Tokens cover the right clause (carencia + suicidio) and the right product (vida inteira) plus the literal period. Scope=conditions: clause lives in conditions_pdf.
+- rationale: Especialista-validated ground_truth: "2 anos a contar da contratacao". Tokens cover the right clause (carencia + suicidio) and the right product (vida inteira) plus the literal period. Scope=conditions: clause lives in conditions_pdf.
 
 ### Q17 — concept (conditions)
 
@@ -84,7 +84,7 @@ legacy's structured-data injection behavior; **never feed the stop signal**.
 - expected tokens (4): `[temporario, renovacao, vigencia, apolice]`
 - legacy matched: `[temporario, renovacao, vigencia, apolice]` (4/4)
 - shadow matched: `[temporario, renovacao, vigencia, apolice]` (4/4)
-- rationale: Julio-validated: renovacao depends on whether temporario is cobertura base or opcional. Tokens span product (temporario) and the clause topic (renovacao/vigencia). Scope=conditions.
+- rationale: Especialista-validated: renovacao depends on whether temporario is cobertura base or opcional. Tokens span product (temporario) and the clause topic (renovacao/vigencia). Scope=conditions.
 
 ### Q26 — concept (out_of_scope_commercial)
 
@@ -93,7 +93,7 @@ legacy's structured-data injection behavior; **never feed the stop signal**.
 - expected tokens (3): `[vg corporate, vg express, 500 vidas]`
 - legacy matched: `[vg corporate, vg express]` (2/3)
 - shadow matched: `[]` (0/3)
-- rationale: Audited in slice 3B.7.5 (docs/phase-2-pr3b7.5-q26-q37-token-audit.md). The Julio-validated ground truth (VG Corporate >500 vidas, VG Express 2-500) is PRODUCT-POSITIONING knowledge from commercial material — it does NOT live in any conditions_pdf or rate_table_pdf in the indexed Prudential corpus. Verified: "500 vidas" returns zero hits across all corpora; the only "vg corporate"/"vg express" hits are a synthetic metadata-header chunk legacy ingestion injects. Reclassified scope to out_of_scope_commercial so this question never feeds the stop signal. Kept in the harness for transparency about the legacy-ingestion artifact.
+- rationale: Audited in slice 3B.7.5 (docs/phase-2-pr3b7.5-q26-q37-token-audit.md). The Especialista-validated ground truth (VG Corporate >500 vidas, VG Express 2-500) is PRODUCT-POSITIONING knowledge from commercial material — it does NOT live in any conditions_pdf or rate_table_pdf in the indexed Prudential corpus. Verified: "500 vidas" returns zero hits across all corpora; the only "vg corporate"/"vg express" hits are a synthetic metadata-header chunk legacy ingestion injects. Reclassified scope to out_of_scope_commercial so this question never feeds the stop signal. Kept in the harness for transparency about the legacy-ingestion artifact.
 
 ### Q31 — comparison (conditions)
 

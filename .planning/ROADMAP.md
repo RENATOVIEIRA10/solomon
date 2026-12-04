@@ -165,7 +165,7 @@ Plans:
 
 **Tech notes:**
 - Fonte das respostas: pipeline guarded de produção via evalMode (model fallback gemini-2.5-flash — registrar na proveniência)
-- Faithfulness judge: reusar harness Ragas da VPS (.venv em /root/solomon/repo/app/eval/ragas)
+- Faithfulness judge: reusar harness Ragas da VPS (.venv em <REPO_DIR>/app/eval/ragas)
 - Base candidata: amazon.nova-2-lite-v1:0:256k (confirmada fine-tunável na conta, us-east-1)
 
 ---

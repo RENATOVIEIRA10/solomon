@@ -29,7 +29,7 @@ Last activity: 2026-06-10
 - 13 seguradoras indexadas, 16.940 chunks (Prudential 3.274, MAG 404, Zurich 3.948, etc)
 - Canary TIER-1 validado 5/5 PASS em 2026-04-17
 - Endpoint `/api/ask` funcional (solomon-web PM2 VPS)
-- Supabase `ohmoyfbtfuznhlpjcbbk` (Pro, sa-east-1) com arquitetura FAANG
+- Supabase `<SUPABASE_PROJECT_REF>` (Pro, sa-east-1) com arquitetura FAANG
 
 ### Brand
 

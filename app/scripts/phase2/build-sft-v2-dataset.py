@@ -15,7 +15,7 @@ Filtros deterministicos (exemplo so e accepted=true se passar TODOS):
 Saida: sft-v2-distilled-raw.jsonl (checkpoint-resumable). O corte final para
 bedrock-conversation-2024 acontece DEPOIS do judge de faithfulness (stage 2).
 
-Rodar na VPS a partir de /root/solomon/repo:
+Rodar na VPS a partir de <REPO_DIR>:
   SOLOMON_EVAL_TOKEN=... python3 app/scripts/phase2/build-sft-v2-dataset.py
 """
 import json

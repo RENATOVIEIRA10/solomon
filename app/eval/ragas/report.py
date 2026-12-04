@@ -181,10 +181,10 @@ def build_report(run_dir: Path) -> str:
             err = r["response"].get("error", "")[:200].replace("\n", " ")
             lines.append(f"- **{r['id']}** ({r['category']}): status={r['response']['status']} — {err}")
 
-    # Perguntas flagged para review humana (Julio)
-    needs_review = [r for r in ok if r.get("needs_julio_review")]
+    # Perguntas flagged para review humana (Especialista)
+    needs_review = [r for r in ok if r.get("needs_expert_review")]
     if needs_review:
-        lines.append(f"\n## Flag Julio ({len(needs_review)} perguntas com GT que precisam de validacao do corretor)\n")
+        lines.append(f"\n## Flag Especialista ({len(needs_review)} perguntas com GT que precisam de validacao do corretor)\n")
         for r in needs_review:
             lines.append(f"- **{r['id']}** ({r['category']}): {r['question'][:120]}")
 

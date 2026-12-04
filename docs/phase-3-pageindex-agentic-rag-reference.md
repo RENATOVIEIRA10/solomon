@@ -148,7 +148,7 @@ Componentes:
 | Retry loop | re-roteia quando critic reprova | inexistente |
 | Citation validator | claims ↔ contexto retrievado | parcial (regra 11 do prompt) |
 | Answer critic | coerência + completude | inexistente |
-| Memory / feedback | preferências corretor / escalates Julio | parcial (Hermes escalates) |
+| Memory / feedback | preferências corretor / escalates Especialista | parcial (Hermes escalates) |
 | Observability / eval | tracing per-step, custo per-trilho, RAGAS rolling | parcial (sync_context + eval_runs) |
 
 ---

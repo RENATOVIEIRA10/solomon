@@ -4,18 +4,18 @@ Este arquivo e committed. Qualquer Claude em qualquer maquina le isto na primeir
 
 ## Identidade do projeto
 
-- **Nome:** SOLOMON (assistente WhatsApp para corretores de seguros — cliente ancora Julio)
-- **Supabase (produto):** `ohmoyfbtfuznhlpjcbbk` (pgvector + documentos de seguradoras)
-- **Supabase (sync/comando):** `zwnlpumonvkrghoxnddd` (agentes-hub — painel multi-projeto)
+- **Nome:** SOLOMON (assistente WhatsApp para corretores de seguros — cliente ancora Especialista)
+- **Supabase (produto):** `<SUPABASE_PROJECT_REF>` (pgvector + documentos de seguradoras)
+- **Supabase (sync/comando):** `<HUB_PROJECT_REF>` (agentes-hub — painel multi-projeto)
 - **Repo:** github.com/RENATOVIEIRA10/SOLOMON- (branch `master`, **NOTA: nome do repo tem dash final**)
 - **Deploy:** Vercel (`app-atalaia.vercel.app`) a partir de `app/` neste repo — webhook SEMPRE Vercel, nunca VPS
 - **PM2 (dev na VPS):** `solomon-web` (next dev -p 3004)
-- **VPS:** 104.131.187.118, `/root/solomon/repo/` (checkout canonico)
+- **VPS:** <VPS_HOST>, `<REPO_DIR>/` (checkout canonico)
 
 ## Estrutura
 
 ```
-/root/solomon/repo/        <- git SOLOMON- master (este repo)
+<REPO_DIR>/        <- git SOLOMON- master (este repo)
 ├── ecosystem.config.js    <- PM2 ops config versionado
 ├── plans/                 <- documentos de planejamento
 ├── app/                   <- Next.js 16 (webhook Vercel + dashboard corretor)
@@ -26,7 +26,7 @@ Este arquivo e committed. Qualquer Claude em qualquer maquina le isto na primeir
 └── CLAUDE.md              <- este arquivo
 ```
 
-Nota: existe tambem `/root/solomon/app/` (sem git, timestamp antigo 2026-04-14) — e uma copia stale de dev pre-unificacao do repo. Nao usar, nao comitar de la. Candidato a limpeza: consolidar PM2 `solomon-web` apontando para `/root/solomon/repo/app/` e remover o `/root/solomon/app/` antigo.
+Nota: existe tambem `<REPO_DIR>/app/` (sem git, timestamp antigo 2026-04-14) — e uma copia stale de dev pre-unificacao do repo. Nao usar, nao comitar de la. Candidato a limpeza: consolidar PM2 `solomon-web` apontando para `<REPO_DIR>/app/` e remover o `<REPO_DIR>/app/` antigo.
 
 ## Arquitetura macro
 
@@ -45,8 +45,8 @@ SOLOMON tem **3 trilhos** que compartilham o mesmo retrieval (pgvector) mas usam
 
 **Fluxo eval e scoreboard** (instituido 2026-04-24):
 - `STATUS.md` na raiz e o **scoreboard canonico** — atualizar a cada fase fechada.
-- `app/eval/ragas/` tem 49 perguntas validadas por Julio (corretor ancora) e 5 metricas Ragas: faithfulness (F), answer_correctness (AC), context_precision (CP), context_recall (CR), noise_sensitivity (NS).
-- Cada run grava 1 linha por pergunta na tabela `eval_runs` do agentes-hub (`zwnlpumonvkrghoxnddd`); views uteis: `eval_latest_scoreboard`, `eval_recent_regressions`.
+- `app/eval/ragas/` tem 49 perguntas validadas por Especialista (corretor ancora) e 5 metricas Ragas: faithfulness (F), answer_correctness (AC), context_precision (CP), context_recall (CR), noise_sensitivity (NS).
+- Cada run grava 1 linha por pergunta na tabela `eval_runs` do agentes-hub (`<HUB_PROJECT_REF>`); views uteis: `eval_latest_scoreboard`, `eval_recent_regressions`.
 
 **Ingestao de seguradoras** (`app/scripts/`):
 - `ingest-opin.ts` — APIs Open Insurance (Prudential, Bradesco, etc.)
@@ -74,7 +74,7 @@ Na primeira resposta de TODA sessao nesta pasta, ANTES de qualquer outra coisa:
 1. `git commit` + `git push origin master` (branch e `master`, nao `main`).
    - **Neste notebook Windows de trabalho**, `git push` HTTPS retorna 403 persistente (cred-manager corporativo). Usar `python scripts/push-via-api.py` — replica commit(s) via GitHub REST API (blob+tree+commit+ref). Token lido de `~/.git-credentials`. Nos outros ambientes (VPS, code-server), `git push` normal funciona.
 2. Vercel redeploya automatico a partir do push (monitorar via dashboard ou `vercel logs`).
-3. Edge functions Supabase (se houver): `npx supabase functions deploy <nome> --project-ref ohmoyfbtfuznhlpjcbbk`.
+3. Edge functions Supabase (se houver): `npx supabase functions deploy <nome> --project-ref <SUPABASE_PROJECT_REF>`.
 4. Migrations SQL em `app/supabase/migrations/`: aplicar via `apply_migration` E commitar o arquivo.
 5. Escrever session_summary no agentes-hub:
    ```sql
@@ -101,7 +101,7 @@ Na primeira resposta de TODA sessao nesta pasta, ANTES de qualquer outra coisa:
 - Chave OpenRouter (`OPENROUTER_API_KEY`) em `app/.env.local` (gitignored). Nao trocar provider/modelo sem combinar com o user.
 - pgvector + pdf-parse + react-pdf: atualizacoes de deps sao sensiveis (quebrou build no passado). Sempre testar `next build` local antes de push.
 - Webhook Vercel (nao VPS): latencia aceitavel, cold start OK, escala sozinho. NAO migrar para VPS.
-- Cliente Julio e stakeholder ancora — pendencias criticas em `shared/facts.md` do aurios-agents-workspace precisam ser fechadas antes de declarar SOLOMON "pronto".
+- Cliente Especialista e stakeholder ancora — pendencias criticas em `shared/facts.md` do aurios-agents-workspace precisam ser fechadas antes de declarar SOLOMON "pronto".
 - Dashboard corretor (phase 3+): componentes React em `app/src/components/`, servicos RAG em `app/src/services/rag/` (compare, pre-sinistro, stream).
 
 ## Comandos comuns
@@ -118,9 +118,9 @@ npm run lint
 **Eval Ragas — sempre na VPS** (notebook 4GB nao aguenta paralelo):
 
 ```bash
-ssh root@104.131.187.118
-cd /root/solomon/repo/app/eval/ragas && source .venv/bin/activate
-set -a && source /root/agents/config/.env && source /root/solomon/repo/app/.env.local && set +a
+ssh root@<VPS_HOST>
+cd <REPO_DIR>/app/eval/ragas && source .venv/bin/activate
+set -a && source <AGENTS_ENV_FILE> && source <REPO_DIR>/app/.env.local && set +a
 
 python run_eval.py                    # full 49 perguntas, judge default Anthropic
 JUDGE_BACKEND=gemini python run_eval.py
@@ -129,7 +129,7 @@ python run_eval.py --limit 3          # smoke
 python run_eval.py --skip-hub         # sem persistencia agentes-hub
 ```
 
-**Migrations Supabase produto** (`ohmoyfbtfuznhlpjcbbk`): criar arquivo em `app/supabase/migrations/<YYYYMMDDHHMMSS>_<nome>.sql`, aplicar via `mcp__supabase__apply_migration` E commitar o arquivo. Migrations do agentes-hub (`zwnlpumonvkrghoxnddd`) NAO vao pro repo.
+**Migrations Supabase produto** (`<SUPABASE_PROJECT_REF>`): criar arquivo em `app/supabase/migrations/<YYYYMMDDHHMMSS>_<nome>.sql`, aplicar via `mcp__supabase__apply_migration` E commitar o arquivo. Migrations do agentes-hub (`<HUB_PROJECT_REF>`) NAO vao pro repo.
 
 ## Idioma
 

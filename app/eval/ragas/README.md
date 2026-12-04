@@ -66,21 +66,21 @@ results/            outputs datados (gitignored)
 | `edge` | 5 | Ambiguo / fora escopo / produto inexistente / insurer fora corpus |
 | `pre_sinistro` | 5 | Claude Sonnet 4.6 path (veredicto COBERTO/NAO_COBERTO/RISCO) |
 
-24/50 perguntas tem GT conceitual que o corretor Julio deve validar — o campo `needs_julio_review=true` as marca.
+24/50 perguntas tem GT conceitual que o corretor Especialista deve validar — o campo `needs_expert_review=true` as marca.
 
 ## Rodar (VPS recomendada)
 
 Notebook 4GB nao aguenta Ragas em paralelo. Sempre rodar na VPS.
 
 ```bash
-ssh root@104.131.187.118
-cd /root/solomon/repo/app/eval/ragas
+ssh root@<VPS_HOST>
+cd <REPO_DIR>/app/eval/ragas
 
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-set -a && source /root/agents/config/.env && source /root/solomon/repo/app/.env.local && set +a
+set -a && source <AGENTS_ENV_FILE> && source <REPO_DIR>/app/.env.local && set +a
 
 python run_eval.py                              # roda todas as 49 (judge default = anthropic)
 JUDGE_BACKEND=gemini python run_eval.py         # judge Gemini Flash (62% mais barato)
@@ -136,11 +136,11 @@ Categorias onde **amarelo e aceitavel**:
 Categoria onde **vermelho e o objetivo**:
 - `edge` → sistema deve pedir clarificacao ou recusar. `faithfulness` nao aplica bem aqui — interpretar manualmente.
 
-## Handoff para Julio
+## Handoff para Especialista
 
 Abrir `REPORT.md` com o corretor e revisar:
 1. A secao **Piores respostas** (faithfulness < 0.6 ou correctness < 0.5).
-2. A secao **Flag Julio** (perguntas com GT conceitual ambiguo).
+2. A secao **Flag Especialista** (perguntas com GT conceitual ambiguo).
 3. Comparar com audiograma pre-fix (quando existir).
 
 ## Nota sobre baseline

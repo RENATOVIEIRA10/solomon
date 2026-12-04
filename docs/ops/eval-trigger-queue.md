@@ -4,7 +4,7 @@ Sistema de fila para disparar evals Ragas pela web sem SSH manual.
 
 ---
 
-## Schema — tabela `eval_jobs` (agentes-hub `zwnlpumonvkrghoxnddd`)
+## Schema — tabela `eval_jobs` (agentes-hub `<HUB_PROJECT_REF>`)
 
 ```sql
 id          uuid        PK default gen_random_uuid()
@@ -66,18 +66,18 @@ O controle de **quem pode disparar eval vive na camada de app** (`requireAdmin` 
 ### 1. Verificar que o venv existe
 
 ```bash
-ssh root@104.131.187.118
-ls /root/solomon/repo/app/eval/ragas/.venv/bin/python
+ssh root@<VPS_HOST>
+ls <REPO_DIR>/app/eval/ragas/.venv/bin/python
 # Se não existir:
-# cd /root/solomon/repo/app/eval/ragas && python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+# cd <REPO_DIR>/app/eval/ragas && python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 ```
 
 ### 2. Testar o poller manualmente (dry-run)
 
 ```bash
-ssh root@104.131.187.118
-cd /root/solomon/repo/app/eval/ragas
-set -a && source /root/agents/config/.env && source /root/solomon/repo/app/.env.local && set +a
+ssh root@<VPS_HOST>
+cd <REPO_DIR>/app/eval/ragas
+set -a && source <AGENTS_ENV_FILE> && source <REPO_DIR>/app/.env.local && set +a
 source .venv/bin/activate
 python poll_eval_jobs.py --dry-run
 ```
@@ -92,18 +92,18 @@ crontab -e
 Linha a adicionar:
 
 ```
-*/5 * * * * /root/solomon/repo/app/eval/ragas/.venv/bin/python /root/solomon/repo/app/eval/ragas/poll_eval_jobs.py >> /var/log/solomon-eval-poller.log 2>&1
+*/5 * * * * <REPO_DIR>/app/eval/ragas/.venv/bin/python <REPO_DIR>/app/eval/ragas/poll_eval_jobs.py >> /var/log/solomon-eval-poller.log 2>&1
 ```
 
 Ou, para instalar sem editor interativo:
 
 ```bash
-(crontab -l 2>/dev/null; echo "*/5 * * * * cd /root/solomon/repo/app/eval/ragas && source /root/agents/config/.env && source /root/solomon/repo/app/.env.local && .venv/bin/python poll_eval_jobs.py >> /var/log/solomon-eval-poller.log 2>&1") | crontab -
+(crontab -l 2>/dev/null; echo "*/5 * * * * cd <REPO_DIR>/app/eval/ragas && source <AGENTS_ENV_FILE> && source <REPO_DIR>/app/.env.local && .venv/bin/python poll_eval_jobs.py >> /var/log/solomon-eval-poller.log 2>&1") | crontab -
 ```
 
 > **Nota:** o poller precisa das envs `MANAGED_SUPABASE_URL`, `MANAGED_SUPABASE_KEY`
 > (ou `SUPABASE_SERVICE_ROLE_KEY`) e as chaves de judge (`ANTHROPIC_API_KEY`, `GEMINI_API_KEY`).
-> Essas vars estão em `/root/agents/config/.env` e `/root/solomon/repo/app/.env.local`.
+> Essas vars estão em `<AGENTS_ENV_FILE>` e `<REPO_DIR>/app/.env.local`.
 > No cron, carregue os dois arquivos antes de rodar (veja linha de cron acima).
 
 ### 4. Verificar log

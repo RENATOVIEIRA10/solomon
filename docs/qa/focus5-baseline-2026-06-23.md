@@ -36,8 +36,8 @@ Zurich, Bradesco, SulAmerica, Tokio, Porto, MAPFRE, Caixa, Santander, and other 
 Ran CP/CR from the collected raw responses, without re-calling production:
 
 ```bash
-cd /root/solomon/repo/app/eval/ragas
-set -a && source /root/agents/config/.env && source /root/solomon/repo/app/.env.local && set +a
+cd <REPO_DIR>/app/eval/ragas
+set -a && source <AGENTS_ENV_FILE> && source <REPO_DIR>/app/.env.local && set +a
 .venv/bin/python run_cpcr_from_raw.py \
   --raw /tmp/solomon-focus5-results/20260623_193208/raw.jsonl \
   --out-dir /tmp/solomon-focus5-results/20260623_193208 \

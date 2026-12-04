@@ -75,7 +75,7 @@ Levantei o que esses 4 publicaram (blog posts, papers, talks Anthropic/Stanford 
 - **Pre-deploy (gate):** GH Action roda Ragas no subset *smoke* (10 perguntas estrategicas, 1 por trilho + 6 escolhidas a dedo) em todo PR pra master. Threshold: F>=0.65 e AC>=0.45. Falha bloqueia merge.
 - **Pos-deploy (full):** GH Action dispara conjunto completo (49 perguntas) em todo deploy Vercel concluido. Reporta no agentes-hub via INSERT em `sync_context`. Tempo: ~6-8 min.
 - **Weekly drift run (cron VPS):** sabado 03:00, replay das ultimas 200 conversas de producao (sem gold, so faithfulness + groundedness via TruLens — nao precisam de ground truth). Compara distribuicao de scores semana-vs-semana; se shift >10% manda escalate via Hermes.
-- **Mensal:** Julio re-valida 5 perguntas amostradas das que tem score borderline (0.55<AC<0.75) — mantem o gold "vivo" sem queima-lo.
+- **Mensal:** Especialista re-valida 5 perguntas amostradas das que tem score borderline (0.55<AC<0.75) — mantem o gold "vivo" sem queima-lo.
 
 **Sinais de alerta (escalate Hermes):**
 1. `F < 0.50` em qualquer trilho no full run -> warning
@@ -96,7 +96,7 @@ Levantei o que esses 4 publicaram (blog posts, papers, talks Anthropic/Stanford 
 
 ### QW1 — Adicionar `context_recall` e `noise_sensitivity` ao Ragas atual (~1h)
 
-Ragas tem essas metricas built-in mas nao parecem estar ligadas no seu setup (o scoreboard so cita F/AC/CP). `context_recall` precisa do gold-context (qual chunk *deveria* ter sido retornado). Voce ja anotou 49 perguntas — pedir Julio (ou voce mesmo) marcar o `chunk_id` esperado em 15-20 delas dá um sinal direto: se recall=0.2, sabe que o retrieval esta cego. `noise_sensitivity` mede se o LLM se confunde quando passa contexto irrelevante — diagnostica se vale ou nao apertar o top-K. Zero codigo novo, so config Ragas + ground truth de chunk_id.
+Ragas tem essas metricas built-in mas nao parecem estar ligadas no seu setup (o scoreboard so cita F/AC/CP). `context_recall` precisa do gold-context (qual chunk *deveria* ter sido retornado). Voce ja anotou 49 perguntas — pedir Especialista (ou voce mesmo) marcar o `chunk_id` esperado em 15-20 delas dá um sinal direto: se recall=0.2, sabe que o retrieval esta cego. `noise_sensitivity` mede se o LLM se confunde quando passa contexto irrelevante — diagnostica se vale ou nao apertar o top-K. Zero codigo novo, so config Ragas + ground truth de chunk_id.
 
 ### QW2 — Per-question dashboard SQL no agentes-hub (~2h)
 
@@ -104,7 +104,7 @@ Hoje o eval gera scores agregados. Crie tabela `eval_runs` (run_id, question_id,
 
 ### QW3 — Multi-judge ensemble (Gemini Flash + Haiku 4.5) com flag de divergencia (~3h)
 
-Judge unico tem ~15-25% de variancia (paper "G-Eval", "ChainPoll"). Roda o mesmo prompt judge em **dois modelos** (Gemini 2.5 Flash + Claude Haiku 4.5) e marca a Q quando divergem >0.2 em qualquer metrica. Essas Qs viram fila pro Julio re-validar. Custo: dobra o budget de judge (~USD 1,50 -> USD 3/mes, irrisorio) e mata o problema de "Ragas disse que melhorou mas na pratica piorou". Ataca diretamente o problema de calibracao do judge — sem isso, voce nao sabe se a queda de 0.05 em AC e ruido ou regressao real.
+Judge unico tem ~15-25% de variancia (paper "G-Eval", "ChainPoll"). Roda o mesmo prompt judge em **dois modelos** (Gemini 2.5 Flash + Claude Haiku 4.5) e marca a Q quando divergem >0.2 em qualquer metrica. Essas Qs viram fila pro Especialista re-validar. Custo: dobra o budget de judge (~USD 1,50 -> USD 3/mes, irrisorio) e mata o problema de "Ragas disse que melhorou mas na pratica piorou". Ataca diretamente o problema de calibracao do judge — sem isso, voce nao sabe se a queda de 0.05 em AC e ruido ou regressao real.
 
 ---
 
@@ -112,7 +112,7 @@ Judge unico tem ~15-25% de variancia (paper "G-Eval", "ChainPoll"). Roda o mesmo
 
 1. **Ragas fica.** Adiciona TruLens (RAG Triad — separa retrieval de geracao) e Phoenix (clustering visual de embeddings). Custo zero.
 2. **Tres padroes da industria legal/regulatoria pra atacar o scoreboard:** parent-document retrieval (resolve edge), query decomposition (resolve comparison — maior ROI), prompts especializados por trilho (resolve pre_sinistro/edge).
-3. **Continuous eval:** smoke no PR + full no deploy + weekly drift + monthly Julio sample. <USD 5/mes.
+3. **Continuous eval:** smoke no PR + full no deploy + weekly drift + monthly Especialista sample. <USD 5/mes.
 4. **Quick wins:** ligar context_recall+noise_sensitivity, dashboard SQL no agentes-hub, multi-judge com flag de divergencia.
 
 **Ordem sugerida de execucao (proxima semana):** QW2 (dashboard SQL, base pra todo o resto) -> Padrao 2 (query decomposition, ataca o trilho mais quebrado) -> instalar TruLens RAG Triad -> QW3 (multi-judge) -> Padrao 1 (parent-doc) -> Padrao 3 (prompts por trilho).

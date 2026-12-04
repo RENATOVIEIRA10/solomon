@@ -7,7 +7,7 @@ Permite querys SQL como:
   WHERE category='comparison' AND created_at > now() - interval '7 days'
   ORDER BY run_id DESC, faithfulness ASC;
 
-Env vars (ja existem em /root/agents/config/.env na VPS):
+Env vars (ja existem em <AGENTS_ENV_FILE> na VPS):
     MANAGED_SUPABASE_URL   — URL do projeto agentes-hub
     MANAGED_SUPABASE_KEY   — service role key
 

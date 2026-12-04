@@ -38,7 +38,7 @@ Rationais citam **Art. 766 do CC**, doutrina de má-fé, reserva matemática —
 
 ## 3. Objetivo / critérios de sucesso
 
-- **Primário:** correctness do veredicto (COBERTO / NAO_COBERTO / RISCO) vs **gabarito humano (Julio)**.
+- **Primário:** correctness do veredicto (COBERTO / NAO_COBERTO / RISCO) vs **gabarito humano (Especialista)**.
 - **Gate correto (não faithfulness cega):** tratar **RISCO como abstenção**; medir **matriz de confusão com custo assimétrico**. O gate principal deve impedir **veredicto conclusivo falso** — especialmente **COBERTO sem cláusula decisiva**.
 - **Guardrail:** faithfulness dos *claims-de-apólice* (nunca afirmar cobertura sem ancorar em chunk).
 
@@ -62,7 +62,7 @@ Sem fallback cross-provider silencioso. Gemini entra só como braço de controle
 
 ### Fase 0 — medir certo (pré-requisito)
 - **Adapter provider-agnostic** (acima); fixar `PRE_SINISTRO_MODEL = anthropic/claude-sonnet-4.6`, alinhar `CLAUDE.md` (drift).
-- **Gabarito cego do Julio:** Q46–Q50 + 15 casos novos (Q51–Q65). Sem mostrar resposta de nenhum modelo. Campos por caso: fatos + versão exata da apólice · veredicto · cláusula decisiva · fatos ausentes · confiança + justificativa · `reviewed_by` + data + hash/versão do documento.
+- **Gabarito cego do Especialista:** Q46–Q50 + 15 casos novos (Q51–Q65). Sem mostrar resposta de nenhum modelo. Campos por caso: fatos + versão exata da apólice · veredicto · cláusula decisiva · fatos ausentes · confiança + justificativa · `reviewed_by` + data + hash/versão do documento.
 - **Métrica dupla no harness:** correctness (vs gabarito, RISCO = abstenção, matriz de confusão com custo assimétrico) + faithfulness (guardrail), **separando** claim-de-apólice de claim-jurídico.
 - **A/B pareado:** Sonnet vs Gemini sobre os **mesmos chunks recuperados**.
 
@@ -87,7 +87,7 @@ Sem fallback cross-provider silencioso. Gemini entra só como braço de controle
 - F2 antes de a F1 mostrar seu teto.
 
 ## 7. Riscos / ressalvas
-- **N=5** hoje (robusto na direção, impreciso na magnitude) — o gabarito Julio (Q46–Q65) amplia para ~20.
+- **N=5** hoje (robusto na direção, impreciso na magnitude) — o gabarito Especialista (Q46–Q65) amplia para ~20.
 - **faithfulness ≠ correctness** — o gate primário passa a ser a matriz de confusão.
 - **top-k maior** sobe latência/custo e pode diluir precisão — por isso os **dois valores de k** (recall alto, contexto enviado enxuto).
 - **Custo Sonnet** — mitigado por baixo volume + `humanReviewRequired` (não é fluxo massivo).

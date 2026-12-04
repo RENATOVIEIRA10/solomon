@@ -4,7 +4,7 @@ _Read-only plan. No code, no migration, no DB write, no re-ingestion. Generated 
 
 **Issue:** [#13 — Phase 2: Azure DI Layout redesign for `conditions_pdf` retrieval](https://github.com/RENATOVIEIRA10/SOLOMON-/issues/13) (scope correction registered there by the CEO)
 **Unlocked by:** PR #14 (ingestion audit), PR #15 (architecture gate), PR #16 (PR 3A — Azure DI F0/S0 probe, S0 confirmed).
-**Sources of truth:** Supabase produto `ohmoyfbtfuznhlpjcbbk` (live queries this session) + `docs/phase-2-ingestion-audit.md` + `docs/rag-current-state-audit.md` + `docs/phase-2-azure-di-architecture.md`.
+**Sources of truth:** Supabase produto `<SUPABASE_PROJECT_REF>` (live queries this session) + `docs/phase-2-ingestion-audit.md` + `docs/rag-current-state-audit.md` + `docs/phase-2-azure-di-architecture.md`.
 
 > **Phase 2 mother-rule:** Phase 2 replaces the chunker. It does **not** tune the retriever to compensate for bad chunks.
 

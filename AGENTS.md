@@ -2,11 +2,10 @@
 
 ## Identidade do projeto
 
-- **Nome:** SOLOMON - oráculo de seguros de vida para corretores (cliente âncora: Julio)
-- **Stack:** Next.js 16 + TypeScript + Supabase pgvector (`ohmoyfbtfuznhlpjcbbk`) + Claude API
+- **Nome:** SOLOMON - oráculo de seguros de vida para corretores
+- **Stack:** Next.js 16 + TypeScript + Postgres/pgvector (Supabase) + Claude API
 - **Deploy:** Vercel (branch `master` -> `app/`) + PM2 VPS dev
-- **Repo:** github.com/RENATOVIEIRA10/SOLOMON- (branch `master`, dash no nome do repo)
-- **VPS:** 104.131.187.118, `/root/solomon/repo/`
+- **Repo:** github.com/RENATOVIEIRA10/solomon (branch `master`)
 
 ## Estrutura
 

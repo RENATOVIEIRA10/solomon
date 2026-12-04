@@ -6,7 +6,7 @@ _Phase 1 of the RAG redesign brief. Read-only audit. No production change. Gener
 **Scope:** answers every question in the brief's Phase 1 section, plus the Hermes-pending escalates (`tier1 < 3.5/5`, `qrag 31 high-severity`, `qrag backlog 103`).
 **Sources of truth:**
 
-- Supabase produto `ohmoyfbtfuznhlpjcbbk` (live queries, this session).
+- Supabase produto `<SUPABASE_PROJECT_REF>` (live queries, this session).
 - Repo state at `master` HEAD `6ac24b2` (Wave A.4).
 - Companion read-only scripts in `app/scripts/rag-audit/` (re-runnable for fresh snapshots).
 
@@ -29,7 +29,7 @@ _Phase 1 of the RAG redesign brief. Read-only audit. No production change. Gener
 
 ## 1. What the SOLOMON RAG consumes today
 
-### 1.1 Tables in `public` (Supabase produto `ohmoyfbtfuznhlpjcbbk`)
+### 1.1 Tables in `public` (Supabase produto `<SUPABASE_PROJECT_REF>`)
 
 | Table | Size | Approx rows | Role |
 |---|---|---|---|

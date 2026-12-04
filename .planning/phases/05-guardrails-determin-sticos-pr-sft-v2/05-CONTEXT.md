@@ -77,7 +77,7 @@ Engenharia de confiabilidade no pipeline RAG do SOLOMON (`app/src/services/rag/`
 
 - O gate doc rejeita explicitamente "mais exemplos de treino" como correção — guardrails são código determinístico, não prompt engineering.
 - Casos críticos nomeados: H01 (cálculo mensal), H05 (recusar fonte ausente), H09 (escopo vida/pessoas), H11 (claim sem suporte → inconclusivo), H19 (conceito de contrato sem expansão não-suportada).
-- Eval Ragas roda na VPS (104.131.187.118), não no notebook — qualquer task de validação por eval deve ser delegável ou rodável como script.
+- Eval Ragas roda na VPS (<VPS_HOST>), não no notebook — qualquer task de validação por eval deve ser delegável ou rodável como script.
 
 </specifics>
 

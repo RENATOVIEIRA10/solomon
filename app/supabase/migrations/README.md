@@ -2,7 +2,7 @@
 
 ## Fonte de verdade
 
-**O banco Supabase `ohmoyfbtfuznhlpjcbbk` é a SSoT do schema SOLOMON.**
+**O banco Supabase `<SUPABASE_PROJECT_REF>` é a SSoT do schema SOLOMON.**
 
 Este diretório reflete exatamente o que existe no banco. Qualquer divergência é
 bug no repo, não no banco.
@@ -47,7 +47,7 @@ inicialização do banco.
 
 5. Antes de commitar, regenere os types TypeScript:
    ```bash
-   npx supabase gen types typescript --project-id ohmoyfbtfuznhlpjcbbk > src/types/database.ts
+   npx supabase gen types typescript --project-id <SUPABASE_PROJECT_REF> > src/types/database.ts
    ```
 
 ## Por que mudamos

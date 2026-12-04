@@ -113,7 +113,7 @@ async function getInsurersMap(supabase: HubClient): Promise<Record<string, strin
 
 export default async function AdminPage() {
   // Gate admin ANTES de qualquer query ao hub. /admin é admin-only: os dados de
-  // eval (perguntas do Julio, gabaritos, respostas da IA, métricas) são
+  // eval (perguntas do Especialista, gabaritos, respostas da IA, métricas) são
   // sensíveis. Não-admin (ou sem sessão) não dispara getRunsSummary /
   // getRunDetail / getInsurersMap — vê apenas "Área restrita".
   const user = await getAuthUser();

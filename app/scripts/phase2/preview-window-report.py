@@ -277,7 +277,7 @@ def recommend(
             f" shadow fallback {shadow_fallback_rate:.2%} < 5%,"
             f" shadow p95 overhead {overhead if overhead is None else f'{overhead:.0%}'} within +50% of legacy."
         )
-        bullets.append("Next step: slice 3C-d (canary -- flip Prudential to shadow for one broker, e.g. Julio).")
+        bullets.append("Next step: slice 3C-d (canary -- flip Prudential to shadow for one broker, e.g. Especialista).")
         return ("PROCEED-TO-CANARY", bullets)
 
     if not coverage_ok:

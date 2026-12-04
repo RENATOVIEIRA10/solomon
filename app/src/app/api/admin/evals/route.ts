@@ -6,7 +6,7 @@ export const revalidate = 0;
 
 export async function GET(request: NextRequest) {
   // Gate admin — sem isto, qualquer requisição (até deslogada) lê os dados de
-  // eval (perguntas do Julio, gabaritos, respostas da IA, métricas) via
+  // eval (perguntas do Especialista, gabaritos, respostas da IA, métricas) via
   // service-role. Mesma classe de IDOR que auth.ts eliminou na Phase 5.2.
   const auth = await requireAdmin();
   if (auth instanceof NextResponse) return auth;

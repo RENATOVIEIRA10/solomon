@@ -100,7 +100,7 @@ Qualquer uma das duas metades derruba o gate (fail-safe pra legacy):
 
 O projeto Vercel (`app`, team atalaia, `prj_KU2ZcwrSuFIVvKIdHP8D2fDDrtNi`) tem
 **Root Directory = `app`**. Portanto `vercel --prod` roda a partir da **raiz do repo**
-(`/root/solomon/repo`), nunca de dentro de `app/` (senão erro "app/app does not exist").
+(`<REPO_DIR>`), nunca de dentro de `app/` (senão erro "app/app does not exist").
 Link não-interativo: gravar `.vercel/project.json`
 `{"projectId":"prj_KU2ZcwrSuFIVvKIdHP8D2fDDrtNi","orgId":"team_7pZoF9pYbSloAbW4BTjjBB6B"}`
 na raiz. Mudança de env só entra em deploy novo.

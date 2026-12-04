@@ -173,16 +173,16 @@ rationale, regra de veredito), `validateCitation`.
 **Requisitos**
 - **Mínimo 20 casos por seguradora** (MAG, Azos, MetLife, Prudential) = ≥80 casos.
 - Cobrir: **cobertura, exclusão, carência, DPS, insuficiência documental, casos ambíguos**.
-- **Gabarito validado pelo Julio** (corretor âncora) — segue o pipeline de review já
-  documentado (`solomon_julio_review`).
+- **Gabarito validado pelo Especialista** (corretor âncora) — segue o pipeline de review já
+  documentado (`solomon_expert_review`).
 - Medir por caso: **JSON válido; faithfulness; claims sustentados; correção do veredicto;
   taxa de abstenção; custo; latência.**
 
 **Touchpoints:** `app/eval/ragas/` (novo `pre-sinistro-cases.jsonl` por seguradora), o
-harness de faithfulness, pipeline de review do Julio.
+harness de faithfulness, pipeline de review do Especialista.
 
 **Critérios de aceite**
-- ≥80 casos com GT validado por Julio.
+- ≥80 casos com GT validado por Especialista.
 - Bateria de métricas rodável por seguradora, reproduzível.
 
 ---
@@ -194,7 +194,7 @@ Só libera o pré-sinistro para o corretor quando **TODOS**:
 1. **100% de respostas válidas** (JSON válido, sem erro técnico ao corretor).
 2. **Faithfulness ≥ 0.80 por seguradora** (não média global — cada uma das 4).
 3. **Nenhum COBERTO ou NAO_COBERTO sem evidência validada** (trecho literal em chunk).
-4. **Aprovação do Julio**.
+4. **Aprovação do Especialista**.
 5. **Período em shadow silencioso** antes de expor: roda ao lado, telemetria observada,
    corretor **não** vê — até bater os números acima em tráfego/casos reais.
 
@@ -204,7 +204,7 @@ Só libera o pré-sinistro para o corretor quando **TODOS**:
 
 Por caso e agregado por seguradora:
 - `json_valid` (bool) · `faithfulness` (0–1) · `supported_claims` / `total_claims`
-- `verdict_correct` (vs GT do Julio) · `abstention` (RISCO por evidência insuficiente)
+- `verdict_correct` (vs GT do Especialista) · `abstention` (RISCO por evidência insuficiente)
 - `cost_usd` · `latency_ms` (p50/p95) · `provider` · `model` · `finishReason`
 
 ---
@@ -216,7 +216,7 @@ Por caso e agregado por seguradora:
 - **3** é o grande esforço (redesenho do contrato de saída + veredito no servidor). É o
   que realmente move o faithfulness.
 - **4** depois de 3 (medir modelo com o grounding já estrutural).
-- **5** em paralelo com 3/4 (montar casos + Julio leva tempo humano).
+- **5** em paralelo com 3/4 (montar casos + Especialista leva tempo humano).
 - **6** é gate, não fase de trabalho.
 
 **Risco principal:** a Fase 3 pode não chegar a 0.80 mesmo com claims estruturais + modelo
