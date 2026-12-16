@@ -7,7 +7,7 @@ Este arquivo e committed. Qualquer Claude em qualquer maquina le isto na primeir
 - **Nome:** SOLOMON (assistente WhatsApp para corretores de seguros — cliente ancora Especialista)
 - **Supabase (produto):** `<SUPABASE_PROJECT_REF>` (pgvector + documentos de seguradoras)
 - **Supabase (sync/comando):** `<HUB_PROJECT_REF>` (agentes-hub — painel multi-projeto)
-- **Repo:** github.com/RENATOVIEIRA10/SOLOMON- (branch `master`, **NOTA: nome do repo tem dash final**)
+- **Repo:** github.com/RENATOVIEIRA10/solomon (branch `master`)
 - **Deploy:** Vercel (`app-atalaia.vercel.app`) a partir de `app/` neste repo — webhook SEMPRE Vercel, nunca VPS
 - **PM2 (dev na VPS):** `solomon-web` (next dev -p 3004)
 - **VPS:** <VPS_HOST>, `<REPO_DIR>/` (checkout canonico)
@@ -15,7 +15,7 @@ Este arquivo e committed. Qualquer Claude em qualquer maquina le isto na primeir
 ## Estrutura
 
 ```
-<REPO_DIR>/        <- git SOLOMON- master (este repo)
+<REPO_DIR>/        <- git solomon master (este repo)
 ├── ecosystem.config.js    <- PM2 ops config versionado
 ├── plans/                 <- documentos de planejamento
 ├── app/                   <- Next.js 16 (webhook Vercel + dashboard corretor)
