@@ -71,3 +71,11 @@ Vale para **todos os produtos e agentes**, inclusive **tela nova** e **mudança 
 - **Migrations Supabase:** criar em `app/supabase/migrations/<YYYYMMDDHHMMSS>_<nome>.sql`, aplicar e versionar, mantendo cópia/backup do banco antes e caminho de volta conhecido em produção.
 - **Scoreboard e ingestão:** `STATUS.md` na raiz é o scoreboard canônico; scripts de ingestão em `app/scripts/` (`ingest-opin.ts`, `crawl-pdfs-playwright.ts`, `crawl-sites.ts`, `generate-missing-embeddings.ts`, `crawl-news.ts`).
 - **Idioma:** português (código e termos técnicos em inglês).
+
+## Homologação não é etapa de rotina (regra global do Renato, 20/12/2026)
+
+Com produção e conta demo, **homologação não é etapa de rotina**: publicar em homologação e depois em produção só atrasa e gasta token.
+
+- **Fluxo de rotina:** publicar direto em produção, com revisão da versão exata (SHA) e teste rápido (sem travar a publicação), cópia/backup do banco antes e caminho de volta (rollback). Depois de publicado, smoke na tela real com a conta demo; se quebrar, corrige e republica. Teste completo só depois, se precisar.
+- **Homologação só como exceção:** mudança arriscada de banco ou migração, ou quando o risco justificar de verdade. **Não duplicar prova nos dois ambientes sem motivo.**
+- **Continuam valendo as regras anteriores:** publica primeiro, sempre (inclusive tela nova e mudança de banco); smoke na conta demo depois de publicado; e CI do GitHub nos repositórios privados desligado até janeiro (billing bloqueado).
