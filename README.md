@@ -1,3 +1,22 @@
+<p align="center">
+  <img src="assets/hero.svg" alt="Solomon, copiloto para corretores de seguro de vida, com estrela de quatro pontas entre dois pilares" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://solomon-tau.vercel.app"><img alt="Demo" src="https://img.shields.io/badge/demo-abrir-B8933A?style=flat-square"></a>
+  <img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-0A0A0A?style=flat-square">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-app-0A0A0A?style=flat-square&logo=nextdotjs&logoColor=white">
+  <img alt="Postgres com pgvector" src="https://img.shields.io/badge/Postgres-pgvector-0A0A0A?style=flat-square&logo=postgresql&logoColor=white">
+</p>
+
+<p align="center">
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#project-status">Status</a> ·
+  <a href="#em-português">Português</a>
+</p>
+
 # Solomon
 
 Solomon is an AI copilot for **life-insurance brokers in Brazil**. A broker asks, in everyday Portuguese, whether a coverage exists, what a clause excludes, or what a premium looks like. Solomon answers from the insurer's own general conditions (condições gerais), and it shows the clause it used.
@@ -15,6 +34,14 @@ General conditions for Brazilian life products are long PDFs. The useful answer 
 Solomon is built for that moment. It is not a consumer quote engine and it does not replace the insurer's claim decision.
 
 ## What it does
+
+| Path | What happens | Model call |
+| --- | --- | --- |
+| Premium question | Reads the insurer rate table and returns the figure with its source page | No |
+| Coverage question | Hybrid retrieval over general conditions, then an answer with clause citations | Yes |
+| Comparison | Two or three insurers side by side: coverages, exclusions, waiting periods | Yes |
+| Pre-claim | Covered, not covered, or risk, with a document checklist. Off by default | Yes |
+| WhatsApp | Same ask pipeline through a webhook, with deduplication | Depends on the question |
 
 These are the paths that exist in this repository.
 
@@ -36,23 +63,9 @@ A domain guard refuses questions that are clearly about auto, home, or travel in
 
 ## Architecture
 
-```mermaid
-flowchart TD
-  broker["Broker: dashboard or WhatsApp"]
-  api["Next.js routes /api/ask, /api/compare, /api/pre-sinistro"]
-  guards["Domain guard and claim guard"]
-  rates["Rate lookup on insurer_rate_tables"]
-  retrieve["Hybrid retrieval: pgvector + lexical search"]
-  rerank["Optional Cohere rerank"]
-  llm["OpenRouter, then direct provider fallbacks"]
-  db[("Postgres + pgvector")]
-
-  broker --> api --> guards
-  guards -->|premium question| rates --> db
-  guards -->|coverage or comparison| retrieve --> db
-  retrieve --> rerank --> llm
-  guards -->|pre-claim, flag on| retrieve
-```
+<p align="center">
+  <img src="assets/architecture.svg" alt="Fluxo do Solomon: pergunta, guardas, tabela ou busca híbrida e resposta com fonte citada" width="100%">
+</p>
 
 Chat and streaming use **Claude Haiku 4.5** through OpenRouter (`anthropic/claude-haiku-4.5`). If that call fails, the code tries the Anthropic SDK, then Gemini 2.5 Flash, then GPT-4o-mini. Comparison defaults to **Gemini 2.5 Flash**. Pre-claim defaults to **Claude Sonnet 4.6** (`PRE_SINISTRO_MODEL`). Embeddings are **OpenAI `text-embedding-3-small`**, 1536 dimensions. Langfuse tracing is optional and fails open.
 
